@@ -15,9 +15,9 @@
  *   checkout: it sends anyone without the app's signed company reference back
  *   to sign-up (inc/woocommerce.php), so sign-up is the real first step.
  * - Prices are typed here and must match the store and /pricing/.
- * - Tracking: begin_checkout and seat_calculator_used go to gtag() when the
- *   Google tag is on (FRAMEWORK_GTAG_ID, see inc/google-tag.php), otherwise
- *   to window.dataLayer.
+ * - Tracking: landing_cta (plan, button_location) and seat_calculator_used
+ *   are pushed to window.dataLayer for Tag Manager (inc/google-tag.php).
+ *   Not begin_checkout: in the funnel that's the app's subscribe button.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -567,8 +567,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
       CREW_SEATS = <?php echo (int) FRAMEWORK_LP_CREW_SEATS; ?>, EXTRA = <?php echo (int) FRAMEWORK_LP_EXTRA_SEAT; ?>;
   window.dataLayer = window.dataLayer || [];
   function track(name, params) {
-    if (typeof window.gtag === 'function') { window.gtag('event', name, params); }
-    else { var e = { event: name }; for (var k in params) e[k] = params[k]; window.dataLayer.push(e); }
+    var e = { event: name }; for (var k in params) e[k] = params[k]; window.dataLayer.push(e);
   }
   function setPlan(a, plan) {
     var u = new URL(a.href, location.href); u.searchParams.set('plan', plan); a.href = u.toString();
@@ -578,7 +577,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   document.querySelectorAll('[data-cta]').forEach(function (a) {
     a.addEventListener('click', function () {
       var plan = new URL(a.href, location.href).searchParams.get('plan');
-      track('begin_checkout', { plan: plan, button_location: a.getAttribute('data-cta') });
+      track('landing_cta', { plan: plan, button_location: a.getAttribute('data-cta') });
     });
   });
 

@@ -1,69 +1,113 @@
 <?php
 /**
- * Google tag (Google Ads / GA4). Off until an ID is set in wp-config.php:
+ * Google Tag Manager. Off until the container ID is set in wp-config.php:
  *
- *   define( 'FRAMEWORK_GTAG_ID', 'AW-123456789' );              // or 'AW-…,G-…' for Ads + GA4
- *   define( 'FRAMEWORK_ADS_CONVERSION', 'AW-123456789/AbCdEf' ); // Ads conversion action's "send_to"
+ *   define( 'FRAMEWORK_GTM_ID', 'GTM-XXXXXXX' );
  *
- * Loaded on every page, so Google's conversion linker keeps the ad click
- * (gclid) in a first-party cookie from the landing page (/start/,
- * page-landing.php, which prints this itself) through to the order-received
- * page, even with the trip to the app's sign-up in between.
+ * One container serves this site and the app (use.theframework.app). The
+ * GA4, Google Ads and Clarity tags are all set up inside it, so changing
+ * them needs no code. The event names pushed here are a contract with the
+ * container (see the CoWork analytics brief): don't rename them alone.
  *
- * The conversion fires once per order on order-received. Its value is the
- * subscription's monthly price: the order itself is $0 in the free month.
+ * Consent defaults are set before GTM loads: denied where the law needs a
+ * banner (EEA, UK, Switzerland, Quebec), granted everywhere else. The app
+ * sets the same defaults.
+ *
+ * Events pushed from here:
+ *  - purchase, once per order on order-received. Its value is the
+ *    subscription's monthly price (the order itself is $0 in the free
+ *    month), with the SHA-256 of the email for Ads enhanced conversions.
+ *  - generate_lead, when the contact form sends.
  */
 
 defined( 'ABSPATH' ) || exit;
 
-/** The configured tag IDs, e.g. [ 'AW-123', 'G-ABC' ]. */
-function framework_gtag_ids(): array {
-    $raw = defined( 'FRAMEWORK_GTAG_ID' ) ? (string) FRAMEWORK_GTAG_ID : '';
+/** The container ID, or '' when it isn't set (or isn't a GTM ID). */
+function framework_gtm_id(): string {
+    $id = defined( 'FRAMEWORK_GTM_ID' ) ? (string) FRAMEWORK_GTM_ID : '';
 
-    return array_values( array_filter( array_map( 'trim', explode( ',', $raw ) ), static fn ( $id ) => preg_match( '/^[A-Z]{1,3}-[A-Z0-9-]+$/', $id ) ) );
+    return preg_match( '/^GTM-[A-Z0-9]+$/', $id ) ? $id : '';
 }
 
-/** The loader + config script, or '' when no tag is set. */
+/**
+ * Consent defaults + the GTM loader, or '' when GTM is off. The /start/
+ * landing page (page-landing.php) prints this itself: it has no wp_head.
+ */
 function framework_gtag_snippet(): string {
-    $ids = framework_gtag_ids();
-    if ( ! $ids ) {
+    $id = framework_gtm_id();
+    if ( $id === '' ) {
         return '';
     }
 
-    $config = '';
-    foreach ( $ids as $id ) {
-        $config .= 'gtag(\'config\',' . wp_json_encode( $id ) . ');';
-    }
+    $regions = [ 'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH', 'CA-QC' ];
+    $denied  = [ 'ad_storage' => 'denied', 'ad_user_data' => 'denied', 'ad_personalization' => 'denied', 'analytics_storage' => 'denied', 'region' => $regions ];
+    $granted = [ 'ad_storage' => 'granted', 'ad_user_data' => 'granted', 'ad_personalization' => 'granted', 'analytics_storage' => 'granted' ];
 
-    return '<script async src="https://www.googletagmanager.com/gtag/js?id=' . rawurlencode( $ids[0] ) . '"></script>' . "\n"
-        . '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());' . $config . '</script>' . "\n";
+    return "<script>\n"
+        . "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}\n"
+        . "gtag('consent','default'," . wp_json_encode( $denied ) . ");\n"
+        . "gtag('consent','default'," . wp_json_encode( $granted ) . ");\n"
+        . "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer'," . wp_json_encode( $id ) . ");\n"
+        . "</script>\n";
 }
 
 add_action( 'wp_head', function (): void {
-    echo framework_gtag_snippet(); // phpcs:ignore WordPress.Security.EscapeOutput -- built from validated IDs
+    echo framework_gtag_snippet(); // phpcs:ignore WordPress.Security.EscapeOutput -- built from a validated ID
 }, 1 );
 
-// The Google Ads conversion, once per order (a reload of the page doesn't count it twice).
+// Contact form (Contact Form 7): a successful send is a lead.
+add_action( 'wp_footer', function (): void {
+    if ( framework_gtm_id() === '' ) {
+        return;
+    }
+    echo "<script>document.addEventListener('wpcf7mailsent',function(){window.dataLayer=window.dataLayer||[];dataLayer.push({event:'generate_lead',form_name:'contact'});});</script>\n";
+} );
+
+// The purchase, once per order (a reload of the page doesn't count it twice).
 add_action( 'woocommerce_thankyou', function ( $order_id ): void {
-    $send_to = defined( 'FRAMEWORK_ADS_CONVERSION' ) ? (string) FRAMEWORK_ADS_CONVERSION : '';
-    $order   = $order_id ? wc_get_order( $order_id ) : null;
-    if ( $send_to === '' || ! framework_gtag_ids() || ! $order || $order->has_status( 'failed' ) || $order->get_meta( '_framework_ads_conversion_sent' ) ) {
+    $order = $order_id ? wc_get_order( $order_id ) : null;
+    if ( framework_gtm_id() === '' || ! $order || $order->has_status( 'failed' ) || $order->get_meta( '_framework_ads_conversion_sent' ) ) {
         return;
     }
 
-    $value = (float) $order->get_total();
-    if ( function_exists( 'framework_order_subscription' ) && ( $subscription = framework_order_subscription( $order ) ) ) {
+    $subscription = function_exists( 'framework_order_subscription' ) ? framework_order_subscription( $order ) : null;
+    $value        = (float) $order->get_total();
+    if ( $subscription ) {
         $value = max( $value, (float) $subscription->get_total() );
     }
 
-    printf(
-        "<script>gtag('event','conversion',%s);</script>\n",
-        wp_json_encode( [
-            'send_to'        => $send_to,
+    $items = [];
+    foreach ( ( $subscription ?: $order )->get_items() as $item ) {
+        $product = $item->get_product();
+        $qty     = max( 1, (int) $item->get_quantity() );
+        $items[] = [
+            'item_id'   => $product ? (string) $product->get_sku() : '',
+            'item_name' => (string) $item->get_name(),
+            'price'     => round( (float) $item->get_total() / $qty, 2 ),
+            'quantity'  => $qty,
+        ];
+    }
+
+    $email = strtolower( trim( (string) $order->get_billing_email() ) );
+
+    $entry = [
+        'event'     => 'purchase',
+        'ecommerce' => [
+            'transaction_id' => (string) $order->get_order_number(),
             'value'          => round( $value, 2 ),
             'currency'       => $order->get_currency(),
-            'transaction_id' => (string) $order->get_order_number(),
-        ] )
+            'items'          => $items,
+        ],
+        // Flat copies for the Ads conversion tag's variables.
+        'transaction_id' => (string) $order->get_order_number(),
+        'value'          => round( $value, 2 ),
+        'currency'       => $order->get_currency(),
+        'user_data'      => $email !== '' ? [ 'sha256_email_address' => hash( 'sha256', $email ) ] : new stdClass(),
+    ];
+
+    printf(
+        "<script>window.dataLayer=window.dataLayer||[];dataLayer.push({ecommerce:null});dataLayer.push(%s);</script>\n",
+        wp_json_encode( $entry )
     );
 
     $order->update_meta_data( '_framework_ads_conversion_sent', time() );
