@@ -10,6 +10,7 @@ require_once get_template_directory() . '/inc/texting-feature.php';
 require_once get_template_directory() . '/inc/woocommerce.php';
 require_once get_template_directory() . '/inc/woocommerce-checkout.php';
 require_once get_template_directory() . '/inc/google-tag.php';
+require_once get_template_directory() . '/inc/subscription-analytics.php';
 
 /**
  * Theme setup.
