@@ -9,9 +9,18 @@
  * them needs no code. The event names pushed here are a contract with the
  * container (see the CoWork analytics brief): don't rename them alone.
  *
- * Consent defaults are set before GTM loads: denied where the law needs a
- * banner (EEA, UK, Switzerland, Quebec), granted everywhere else. The app
- * sets the same defaults.
+ * Consent: every visitor starts denied, everywhere. The CookieYes banner
+ * loads right after the defaults and before GTM, and grants analytics or
+ * advertising only when the visitor accepts them. Its site key goes in
+ * wp-config.php:
+ *
+ *   define( 'FRAMEWORK_COOKIEYES_ID', '<key from CookieYes>' );
+ *
+ * Without it there's no banner, so nothing is ever granted. In the GTM
+ * container every tag also requires consent (analytics_storage, or
+ * ad_storage for Ads), so nothing is sent before Accept, not even Google's
+ * cookieless pings. The app (use.theframework.app) has no banner of its
+ * own: it reads the choice made here from the cookieyes-consent cookie.
  *
  * Events pushed from here:
  *  - purchase, once per order on order-received. Its value is the
@@ -21,6 +30,16 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/** The CookieYes banner script, or '' when its key isn't set. */
+function framework_cookieyes_tag(): string {
+    $key = defined( 'FRAMEWORK_COOKIEYES_ID' ) ? (string) FRAMEWORK_COOKIEYES_ID : '';
+    if ( ! preg_match( '/^[A-Za-z0-9]+$/', $key ) ) {
+        return '';
+    }
+
+    return '<script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/' . $key . '/script.js"></script>' . "\n";
+}
 
 /** The container ID, or '' when it isn't set (or isn't a GTM ID). */
 function framework_gtm_id(): string {
@@ -39,14 +58,14 @@ function framework_gtag_snippet(): string {
         return '';
     }
 
-    $regions = [ 'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH', 'CA-QC' ];
-    $denied  = [ 'ad_storage' => 'denied', 'ad_user_data' => 'denied', 'ad_personalization' => 'denied', 'analytics_storage' => 'denied', 'region' => $regions ];
-    $granted = [ 'ad_storage' => 'granted', 'ad_user_data' => 'granted', 'ad_personalization' => 'granted', 'analytics_storage' => 'granted' ];
+    $denied = [ 'ad_storage' => 'denied', 'ad_user_data' => 'denied', 'ad_personalization' => 'denied', 'analytics_storage' => 'denied', 'wait_for_update' => 500 ];
 
     return "<script>\n"
         . "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}\n"
         . "gtag('consent','default'," . wp_json_encode( $denied ) . ");\n"
-        . "gtag('consent','default'," . wp_json_encode( $granted ) . ");\n"
+        . "</script>\n"
+        . framework_cookieyes_tag()
+        . "<script>\n"
         . "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer'," . wp_json_encode( $id ) . ");\n"
         . "</script>\n";
 }
