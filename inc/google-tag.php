@@ -50,9 +50,9 @@ function framework_cookieyes_style(): string {
     return '<style id="cky-brand">' . <<<'CSS'
 .cky-consent-bar,.cky-preference-center{background-color:#fffdf9!important;border:1px solid #dcd5c9!important;border-radius:0!important;color:#122e50!important;font-family:"Barlow",system-ui,sans-serif!important}
 .cky-title,.cky-notice-des,.cky-notice-des p,.cky-preference-title,.cky-preference-content-wrapper,.cky-accordion-btn,.cky-accordion-header-des,.cky-accordion-header-des p,.cky-audit-table,[data-cky-tag="powered-by"]{color:#122e50!important}
-.cky-title,.cky-preference-title{font-family:"Barlow Condensed",system-ui,sans-serif!important;font-weight:700!important;letter-spacing:.04em;text-transform:uppercase}
+.cky-title,.cky-preference-title{font-family:"Barlow Condensed",system-ui,sans-serif!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:uppercase!important}
 .cky-notice-des a,.cky-preference-content-wrapper a,.cky-show-desc-btn,.cky-show-desc-btn:hover{color:#294867!important}
-.cky-btn{border-radius:0!important;font-family:"Barlow Condensed",system-ui,sans-serif!important;font-weight:700!important;letter-spacing:.04em;text-transform:uppercase}
+.cky-btn{border-radius:0!important;font-family:"Barlow Condensed",system-ui,sans-serif!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:uppercase!important}
 .cky-btn-accept,.cky-btn-reject{background-color:#ffa405!important;border-color:#ffa405!important;color:#122e50!important;opacity:1!important}
 .cky-btn-accept:hover,.cky-btn-reject:hover{background-color:#e69404!important;border-color:#e69404!important}
 .cky-btn-customize,.cky-btn-preferences{background-color:transparent!important;border-color:#122e50!important;color:#122e50!important;opacity:1!important}
