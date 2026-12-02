@@ -14,8 +14,10 @@
  * Checkout saves the visitor's GA client and session IDs (the _ga cookies)
  * on the order; later events find them through the subscription's parent
  * order, and carry that session ID so GA4 credits the visit that brought the
- * customer. No _ga cookie (blocked, or not set where consent is denied) means
- * nothing is sent. Nothing personal is sent: no email, name or user ID.
+ * customer. Only when the cookie banner's analytics choice is Accept at
+ * checkout (a _ga cookie alone isn't enough: it can be older than the
+ * banner); ad consent is sent as that same banner choice. Otherwise
+ * nothing is saved and nothing is sent. Nothing personal is sent: no email, name or user ID.
  *
  * Off until wp-config.php has the stream's Measurement Protocol API secret:
  *
@@ -29,6 +31,7 @@ defined( 'ABSPATH' ) || exit;
 
 const FRAMEWORK_GA_CLIENT_META  = '_framework_ga_client_id';
 const FRAMEWORK_GA_SESSION_META = '_framework_ga_session_id';
+const FRAMEWORK_GA_ADS_META     = '_framework_ga_ads_consent';
 
 function framework_ga4_measurement_id(): string {
     $id = defined( 'FRAMEWORK_GA4_MEASUREMENT_ID' ) ? (string) FRAMEWORK_GA4_MEASUREMENT_ID : 'G-HFD5TQ1C4R';
@@ -38,6 +41,26 @@ function framework_ga4_measurement_id(): string {
 
 function framework_ga4_api_secret(): string {
     return defined( 'FRAMEWORK_GA4_API_SECRET' ) ? trim( (string) FRAMEWORK_GA4_API_SECRET ) : '';
+}
+
+/**
+ * The visitor's cookie banner choice (CookieYes' cookieyes-consent cookie,
+ * e.g. "consent:yes,analytics:yes,advertisement:no,…"). No cookie: neither.
+ *
+ * @return array{analytics: bool, ads: bool}
+ */
+function framework_cookieyes_choice(): array {
+    $raw    = isset( $_COOKIE['cookieyes-consent'] ) ? (string) wp_unslash( $_COOKIE['cookieyes-consent'] ) : '';
+    $choice = [];
+    foreach ( explode( ',', rawurldecode( $raw ) ) as $pair ) {
+        $parts = array_pad( explode( ':', $pair, 2 ), 2, '' );
+        $choice[ trim( $parts[0] ) ] = trim( $parts[1] );
+    }
+
+    return [
+        'analytics' => ( $choice['analytics'] ?? '' ) === 'yes',
+        'ads'       => ( $choice['advertisement'] ?? '' ) === 'yes',
+    ];
 }
 
 /**
@@ -68,11 +91,16 @@ function framework_ga_save_ids_on_order( $order ): void {
     if ( ! $order || $order->get_meta( FRAMEWORK_GA_CLIENT_META ) ) {
         return;
     }
+    $choice = framework_cookieyes_choice();
+    if ( ! $choice['analytics'] ) {
+        return;
+    }
     $ids = framework_ga_ids_from_cookies();
     if ( empty( $ids['client_id'] ) ) {
         return;
     }
     $order->update_meta_data( FRAMEWORK_GA_CLIENT_META, $ids['client_id'] );
+    $order->update_meta_data( FRAMEWORK_GA_ADS_META, $choice['ads'] ? 'yes' : 'no' );
     if ( ! empty( $ids['session_id'] ) ) {
         $order->update_meta_data( FRAMEWORK_GA_SESSION_META, $ids['session_id'] );
     }
@@ -89,6 +117,7 @@ function framework_ga4_send( WC_Order $order, string $event, array $params ): bo
     if ( $measurement === '' || $secret === '' || $client === '' ) {
         return false;
     }
+    $ads     = $order->get_meta( FRAMEWORK_GA_ADS_META ) === 'yes' ? 'GRANTED' : 'DENIED';
     $session = (string) $order->get_meta( FRAMEWORK_GA_SESSION_META );
     if ( $session !== '' ) {
         $params['session_id'] = $session;
@@ -101,8 +130,8 @@ function framework_ga4_send( WC_Order $order, string $event, array $params ): bo
             'headers' => [ 'Content-Type' => 'application/json' ],
             'body'    => wp_json_encode( [
                 'client_id' => $client,
-                // A _ga cookie only exists where consent was granted (see google-tag.php).
-                'consent'   => [ 'ad_user_data' => 'GRANTED', 'ad_personalization' => 'GRANTED' ],
+                // The ad choice made in the banner at checkout (unknown: denied).
+                'consent'   => array_fill_keys( [ 'ad_user_data', 'ad_personalization' ], $ads ),
                 'events'    => [ [ 'name' => $event, 'params' => $params ] ],
             ] ),
         ]
