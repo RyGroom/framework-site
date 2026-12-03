@@ -174,7 +174,7 @@ $lp_jsonld = [
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(<?php echo esc_url( $lp_font . 'barlow-condensed-700-latin.woff2' ); ?>) format("woff2")}
 :root{--navy:#122e50;--mid:#294867;--slate:#566f8b;--amber:#ffa405;--amber-hover:#ffb631;--cream:#f6f1e9;--card:#fffdf9;--frame:#0b1a2c;--on-navy:#f6f1e9;--on-navy-2:#c6d2de;--line:rgba(18,46,80,.18);--line-soft:rgba(18,46,80,.14);--cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--pad:24px}
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;overflow-x:clip;background:var(--cream);color:var(--navy);font:400 16px/1.5 "Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 img{max-width:100%}
