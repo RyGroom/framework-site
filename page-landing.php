@@ -57,7 +57,7 @@ $lp_default_plan = FRAMEWORK_LP_DEFAULT_SEATS > 1 ? 'crew' : 'individual';
 $lp_noindex = defined( 'FRAMEWORK_LANDING_NOINDEX' ) ? (bool) FRAMEWORK_LANDING_NOINDEX : true;
 $lp_theme   = get_template_directory_uri();
 $lp_img     = $lp_theme . '/assets/img/landing/';
-$lp_v       = '?v=20261121'; // bump when the screenshots are replaced, so browsers fetch the new files
+$lp_v       = '?v=20261203'; // bump when the screenshots are replaced, so browsers fetch the new files
 $lp_font    = $lp_theme . '/assets/fonts/';
 $lp_url     = get_permalink();
 
