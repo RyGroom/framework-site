@@ -47,7 +47,7 @@ $framework_priv  = home_url( '/privacy/#text-messages' );
                             <figcaption>Turning it on asks staff to confirm the client said yes. Nothing is recorded if they cancel.</figcaption>
                         </figure>
                         <figure class="c-sms__shot">
-                            <img src="<?php echo esc_url( $framework_img . 'consent-recorded.png' . $framework_img_v ); ?>" width="840" height="277" alt="The same setting turned on: Agreed Nov 14, 2026, recorded by Morgan Hale." loading="lazy">
+                            <img src="<?php echo esc_url( $framework_img . 'consent-recorded.png' . $framework_img_v ); ?>" width="840" height="277" alt="The same setting turned on: Agreed Dec 1, 2026, recorded by Morgan Hale." loading="lazy">
                             <figcaption>Framework records when and how consent was given: on the request form, or by which staff member.</figcaption>
                         </figure>
                         <p>Changing a client's phone number removes their consent until they agree again for the new number. A business can't turn texts back on for anyone who replied STOP.</p>
