@@ -3,7 +3,8 @@
  * One-off content change (Dec 2026): the public account deletion page Google
  * Play (Data safety > "Delete account URL") and the App Store ask for.
  *
- *   - Page "Delete your account" at /delete-account (default page template).
+ *   - Page "Delete your account" at /delete-account (default page template),
+ *     with a #some-data section for the separate "Delete data URL".
  *   - Footer legal menu: a "Delete account" link to it.
  *
  * From the WordPress root:
@@ -53,6 +54,16 @@ $content =
 
     . $h2( 'If you’re a crew member or office user' )
     . $p( 'Your sign-in belongs to the business you work for. Ask the account owner to remove you on the <strong>People</strong> page, which turns off your sign-in. Or email <a href="mailto:support@theframework.app">support@theframework.app</a> from the address you sign in with, and we’ll handle it.' )
+
+    . "<!-- wp:heading {\"anchor\":\"some-data\"} -->\n<h2 class=\"wp-block-heading\" id=\"some-data\">Delete some of your data, and keep your account</h2>\n<!-- /wp:heading -->\n\n"
+    . $p( 'You don’t have to delete your account to remove data. Office users can delete records one at a time in Framework:' )
+    . $ul( [
+        '<strong>Clients, jobs, recurring jobs, invoices and expenses:</strong> open the record and choose Delete. They go to Trash for 30 days, then are permanently deleted. Invoices with payments recorded on them stay until the account is deleted.',
+        '<strong>Client contacts, extra addresses and equipment:</strong> deleted right away.',
+        '<strong>Photos and files:</strong> remove them from the job or client they’re attached to.',
+        '<strong>People:</strong> the account owner can remove someone on the <strong>People</strong> page.',
+    ] )
+    . $p( 'To ask us to delete specific data, such as your own personal details, email <a href="mailto:support@theframework.app">support@theframework.app</a> from the address you sign in with and tell us what you’d like removed. If you’re a client or crew member of a business that uses Framework, that business controls your information, so we’ll pass your request to it or help it respond.' )
 
     . $h2( 'What is deleted, and when' )
     . $ul( [
