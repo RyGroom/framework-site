@@ -11,8 +11,10 @@
  *   wp eval-file wp-content/themes/framework/tools/delete-account-2026-12.php          (dry run)
  *   wp eval-file wp-content/themes/framework/tools/delete-account-2026-12.php apply    (make the changes)
  *
- * The page is only created if /delete-account doesn't exist yet, so a later
- * hand edit is never overwritten. Safe to run twice.
+ * The page is created if /delete-account doesn't exist, or updated if the
+ * first version of this script made it and nobody has edited it since (its
+ * modified date still equals its created date). A hand-edited page is never
+ * overwritten. Safe to run twice.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -90,8 +92,23 @@ $content =
 $say( '' );
 $say( 'Page:' );
 $page = get_page_by_path( 'delete-account' );
-if ( $page ) {
-    $say( '  already done: /delete-account exists (left as is)' );
+if ( $page && str_contains( $page->post_content, 'id="some-data"' ) ) {
+    $say( '  already done: /delete-account exists with the #some-data section' );
+} elseif ( $page && $page->post_modified_gmt !== $page->post_date_gmt ) {
+    $say( '  SKIPPED: /delete-account was edited after it was created, so it is left as is. Add the #some-data section by hand.' );
+} elseif ( $page ) {
+    // Made by the first version of this script and never edited since.
+    $changes++;
+    $say( '  update /delete-account to the current text (adds the #some-data section)' );
+    if ( $apply ) {
+        $result = wp_update_post( [
+            'ID'           => $page->ID,
+            'post_content' => wp_slash( $content ),
+        ], true );
+        if ( is_wp_error( $result ) ) {
+            WP_CLI::error( 'Could not update the page: ' . $result->get_error_message() );
+        }
+    }
 } else {
     $changes++;
     $say( '  create page "Delete your account" at /delete-account' );
