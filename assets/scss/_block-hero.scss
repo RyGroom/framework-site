@@ -39,15 +39,12 @@
   font-size: min(13vw, 68px);
 }
 
-// The *highlighted* word: an amber bar behind its lower half (the logo's corner colour).
+// The *highlighted* word: a thin amber underline just below the letters (the
+// logo's corner colour), clear of the text. The bar sits at the foot of the
+// inline box, under the baseline.
 .c-hero__mark {
-  background: linear-gradient(
-    transparent 58%,
-    $color-orange 58%,
-    $color-orange 90%,
-    transparent 90%
-  );
-  padding: 0 0.04em;
+  background: linear-gradient($color-orange, $color-orange) no-repeat left bottom / 100% 0.08em;
+  padding-bottom: 0.02em;
 }
 
 .c-hero__text {

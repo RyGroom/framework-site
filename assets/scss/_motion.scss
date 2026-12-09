@@ -37,16 +37,16 @@ $reveal-targets: '.c-hero .row > *, .c-section__head, .c-pricing__intro, .c-pric
   transform: translateX(4px);
 }
 
-// The hero's orange highlight swipes in left to right, like a marker, just after
-// the heading has settled. Without motion it's simply drawn in full.
+// The hero's amber underline draws in left to right, just after the heading
+// has settled. Without motion it's simply drawn in full.
 .has-motion .c-hero__mark {
   background-repeat: no-repeat;
-  background-size: 0% 100%;
+  background-size: 0% 0.08em;
   transition: background-size 650ms cubic-bezier(0.65, 0, 0.35, 1) 450ms;
 }
 
 .has-motion .is-revealed .c-hero__mark {
-  background-size: 100% 100%;
+  background-size: 100% 0.08em;
 }
 
 // Card titles that link somewhere: an orange underline draws in from the left on

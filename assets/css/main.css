@@ -695,8 +695,8 @@ html.is-nav-open {
 }
 
 .c-hero__mark {
-  background: linear-gradient(transparent 58%, #d97706 58%, #d97706 90%, transparent 90%);
-  padding: 0 0.04em;
+  background: linear-gradient(#d97706, #d97706) no-repeat left bottom/100% 0.08em;
+  padding-bottom: 0.02em;
 }
 
 .c-hero__text {
@@ -1869,12 +1869,12 @@ html.is-nav-open {
 
 .has-motion .c-hero__mark {
   background-repeat: no-repeat;
-  background-size: 0% 100%;
+  background-size: 0% 0.08em;
   transition: background-size 650ms cubic-bezier(0.65, 0, 0.35, 1) 450ms;
 }
 
 .has-motion .is-revealed .c-hero__mark {
-  background-size: 100% 100%;
+  background-size: 100% 0.08em;
 }
 
 .c-feature-grid__title a,
