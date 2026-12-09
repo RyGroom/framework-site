@@ -70,7 +70,7 @@ The site aesthetic is **clean and minimal**. Every design decision should reduce
 
 The marketing site for **Framework**, the field service app (the Laravel app in `/Applications/MAMP/htdocs/framework`).
 
-- **Brand comes from the app** — keep `_variables.scss` in step with the app's `public/css/industry.css`: navy text `#122e50`, accent navy `#294867`, orange call to action `#ffa405` with navy text on it, cream `#f6f1e9`, card white `#fffdf9`. Headings in Barlow Condensed, body in Barlow. Square corners.
+- **Brand comes from the app** — keep `_variables.scss` in step with the app's `public/css/industry.css`: the blueprint brand (Dec 2026): ink text `#18202b`, navy panels `#163a78`, blue actions `#1f5fd1` with white text (white buttons on navy), amber `#d97706` only for the logo corner and small marks, page ground `#f4f6f9`, white cards. No cream, no orange buttons, no red (errors are amber). Headings in Barlow Condensed in sentence case; kickers in condensed caps; buttons and labels in Barlow 600, sentence case. Square corners. The graph paper (24px, faint ink) only behind page heroes.
 - **Logos** are copied from the app into `assets/img/` (wordmark, reversed wordmark, horizontal logo).
 - **Pages are built from page builder sections** (ACF flexible content `sections`, registered in `inc/acf-fields.php`); each layout renders `template-parts/blocks/{layout}.php` with a matching `_block-*.scss`. A page without sections shows its editor content (legal pages).
 - **The app's URL lives in Site settings → App URL.** Link to the app only through `framework_app_url()` / `framework_signup_url()` — never hard-code it. "Log in" is the app's front door; "Get started" is its `/register` page.

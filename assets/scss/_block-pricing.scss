@@ -36,7 +36,7 @@
   margin: 0;
   padding: 0.25rem 0.625rem;
   background: $color-orange;
-  color: $color-navy;
+  color: $color-ink; // 5.6:1 on the amber
   font-family: $font-heading;
   font-weight: 700;
   font-size: 0.8125rem;
@@ -63,7 +63,7 @@
   font-size: 3.25rem;
   font-weight: 700;
   line-height: 1;
-  color: $color-navy;
+  color: $color-ink;
 }
 
 .c-pricing__period {
@@ -92,7 +92,7 @@
     position: absolute;
     left: 0;
     top: 1px;
-    color: $color-navy-700;
+    color: $color-blue; // the app's check mark
     font-size: 1.15rem;
   }
 }

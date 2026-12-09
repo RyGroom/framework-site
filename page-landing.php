@@ -159,7 +159,7 @@ $lp_jsonld = [
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="750">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#122e50">
+<meta name="theme-color" content="#163a78">
 <link rel="icon" href="<?php echo esc_url( $lp_theme . '/assets/img/favicon/favicon.ico' ); ?>" sizes="any">
 <link rel="icon" href="<?php echo esc_url( $lp_theme . '/assets/img/favicon/favicon.svg' ); ?>" type="image/svg+xml">
 <link rel="apple-touch-icon" href="<?php echo esc_url( $lp_theme . '/assets/img/favicon/apple-touch-icon.png' ); ?>">
@@ -172,50 +172,55 @@ $lp_jsonld = [
 @font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(<?php echo esc_url( $lp_font . 'barlow-500-latin.woff2' ); ?>) format("woff2")}
 @font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(<?php echo esc_url( $lp_font . 'barlow-600-latin.woff2' ); ?>) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(<?php echo esc_url( $lp_font . 'barlow-condensed-700-latin.woff2' ); ?>) format("woff2")}
-:root{--navy:#122e50;--mid:#294867;--slate:#566f8b;--amber:#ffa405;--amber-hover:#ffb631;--cream:#f6f1e9;--card:#fffdf9;--frame:#0b1a2c;--on-navy:#f6f1e9;--on-navy-2:#c6d2de;--line:rgba(18,46,80,.18);--line-soft:rgba(18,46,80,.14);--cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--pad:24px}
+/* The app's blueprint brand (Dec 2026): ink text, navy panels, blue actions, amber only for the logo corner and small marks. */
+:root{--ink:#18202b;--navy:#163a78;--mid:#3b4f6e;--slate:#4a5565;--blue:#1f5fd1;--blue-hover:#174ca8;--amber:#d97706;--cream:#f4f6f9;--surface:#e3e8ef;--card:#ffffff;--frame:#0a1c33;--on-navy:#ffffff;--on-navy-2:#c3cdda;--line:rgba(22,42,72,.18);--line-soft:rgba(22,42,72,.14);--grid:rgba(22,42,72,.07);--cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--pad:24px}
 *,*::before,*::after{box-sizing:border-box}
 html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;overflow-x:clip;background:var(--cream);color:var(--navy);font:400 16px/1.5 "Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-x:clip;background:var(--cream);color:var(--ink);font:400 16px/1.5 "Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 img{max-width:100%}
-a{color:var(--navy);text-decoration:underline;text-decoration-color:rgba(18,46,80,.3);text-underline-offset:3px}
-a:hover{text-decoration-color:var(--navy)}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--mid);outline-offset:2px}
-.lp-navy a:focus-visible,.lp-navy button:focus-visible{outline-color:var(--amber)}
+a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(24,32,43,.3);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.lp-navy a:focus-visible,.lp-navy button:focus-visible{outline-color:var(--on-navy)}
 .lp-wrap{max-width:calc(1180px + 2 * var(--pad));margin:0 auto;padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
 .lp-navy{background:var(--navy);color:var(--on-navy)}
 .lp-caps{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-.lp-h2{margin:0;font:700 clamp(32px,3.6vw,44px)/1.05 var(--cond);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.lp-h2{margin:0;font:700 clamp(32px,3.6vw,44px)/1.05 var(--cond);letter-spacing:0;text-wrap:balance}
 .lp-sub{margin:12px 0 0;font-size:18px;color:var(--mid);max-width:640px}
 .lp-num{font-variant-numeric:tabular-nums}
 
-.lp-cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;background:var(--amber);color:var(--navy);font-weight:600;font-size:18px;text-decoration:none;white-space:nowrap;transition:background-color .15s}
-.lp-cta:hover{background:var(--amber-hover)}
-.lp-cta--ghost{background:transparent;box-shadow:inset 0 0 0 1px rgba(18,46,80,.3)}
-.lp-cta--ghost:hover{background:rgba(18,46,80,.05)}
+.lp-cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;background:var(--blue);color:#fff;font-weight:600;font-size:18px;text-decoration:none;white-space:nowrap;transition:background-color .15s}
+.lp-cta:hover{background:var(--blue-hover)}
+.lp-cta--ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(24,32,43,.25)}
+.lp-cta--ghost:hover{background:var(--cream)}
+/* On navy the main button is white: blue on navy is too quiet. */
+.lp-navy .lp-cta:not(.lp-cta--ghost),.lp-sticky .lp-cta{background:#fff;color:var(--ink)}
+.lp-navy .lp-cta:not(.lp-cta--ghost):hover,.lp-sticky .lp-cta:hover{background:var(--cream)}
 
 .lp-header .lp-wrap{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
 .lp-logo{display:block;height:20px;width:auto;margin-right:auto}
 .lp-header .lp-cta{min-height:44px;padding:0 18px;font-size:15px}
 .lp-short{display:none}
 
-.lp-hero{overflow:hidden}
+.lp-hero{overflow:hidden;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px;background-position:center top}
 .lp-hero .lp-wrap{display:grid;gap:40px;align-items:center;padding-top:48px}
 .lp-hero__text{padding-bottom:48px}
-.lp-eyebrow{font-size:16px;font-weight:600;color:var(--amber)}
-.lp-hero h1{margin:10px 0 0;font:700 clamp(40px,5.4vw,62px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.lp-eyebrow{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;color:var(--on-navy-2)}
+.lp-eyebrow::before{content:"";flex:none;width:10px;height:10px;background:var(--amber)}
+.lp-hero h1{margin:10px 0 0;font:700 clamp(42px,5.6vw,66px)/1 var(--cond);letter-spacing:0;text-wrap:balance}
 .lp-lede{margin:18px 0 0;font-size:19px;line-height:1.5;color:var(--on-navy-2);max-width:540px;text-wrap:pretty}
 .lp-hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
-.lp-hero__actions a:not(.lp-cta){color:var(--on-navy);font-size:16px;text-decoration-color:rgba(246,241,233,.4);display:inline-flex;align-items:center;min-height:44px}
+.lp-hero__actions a:not(.lp-cta){color:var(--on-navy);font-size:16px;text-decoration-color:rgba(255,255,255,.4);display:inline-flex;align-items:center;min-height:44px}
 .lp-fine{margin:14px 0 0;font-size:15px;color:var(--on-navy-2)}
 .lp-hero__visual{position:relative;padding:0 70px 56px 0;align-self:end}
-/* Device frames match the main site's screenshots: a light browser window
-   with round dots and an address pill, and a rounded phone with the same
-   near-black navy bezel (#0a1c33, sampled from the main site's images). */
+/* Device frames match the main site's screenshots: a light grey-blue browser
+   window with round dots and an address pill, and a rounded phone with the
+   near-black navy bezel (#0a1c33, the app's sign-in phone). */
 .lp-browser{background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.lp-browser__bar{display:flex;align-items:center;gap:6px;height:26px;padding:0 12px;background:#e8e3da}
-.lp-browser__bar i{display:block;flex:none;width:9px;height:9px;border-radius:50%;background:#cfc8bd}
-.lp-browser__bar::after{content:"";flex:0 1 38%;height:11px;margin-left:12px;border-radius:6px;background:#f3efe8}
+.lp-browser__bar{display:flex;align-items:center;gap:6px;height:26px;padding:0 12px;background:var(--surface)}
+.lp-browser__bar i{display:block;flex:none;width:9px;height:9px;border-radius:50%;background:#c3cdda}
+.lp-browser__bar::after{content:"";flex:0 1 38%;height:11px;margin-left:12px;border-radius:6px;background:var(--cream)}
 .lp-shot{display:block;width:100%;height:auto}
 .lp-phone{background:#0a1c33;padding:8px;border-radius:30px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .lp-phone__screen{overflow:hidden;border-radius:22px;aspect-ratio:390/760}
@@ -240,11 +245,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .lp-points{list-style:none;margin:6px 0 0;padding:0}
 .lp-points li{display:flex;gap:10px;font-size:16px;line-height:1.4;margin-top:10px}
 .lp-points strong{font-weight:600}
-.lp-check{flex:none;margin-top:1px;color:var(--navy)}
+.lp-check{flex:none;margin-top:1px;color:var(--blue)}
 .lp-panel{position:relative;padding:40px 0 40px 32px}
 /* As on the main site (.c-hero__media): a navy panel that starts 72px in from
    the screenshot's edge and runs off the side of the page, with the logo's
-   orange corner. The screenshot overhangs the panel onto the page. */
+   amber corner. The screenshot overhangs the panel onto the page. */
 .lp-panel::before{content:"";position:absolute;inset:0 -50vw 0 72px;background:var(--navy)}
 .lp-panel::after{content:"";position:absolute;top:0;left:72px;width:52px;height:52px;background:var(--amber);clip-path:polygon(0 0,100% 0,0 100%)}
 .lp-panel > *{position:relative;z-index:1}
@@ -263,8 +268,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .lp-calc output{flex:none;min-width:110px;font-size:17px;font-weight:600}
 .lp-calc__line{flex:none;font-size:17px;color:var(--mid)}
 .lp-range{flex:1;min-width:200px;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
-.lp-range::-webkit-slider-runnable-track{height:6px;background:linear-gradient(var(--navy),var(--navy)) 0/var(--fill,16%) 100% no-repeat,rgba(18,46,80,.16)}
-.lp-range::-moz-range-track{height:6px;background:rgba(18,46,80,.16)}
+.lp-range::-webkit-slider-runnable-track{height:6px;background:linear-gradient(var(--navy),var(--navy)) 0/var(--fill,16%) 100% no-repeat,rgba(22,42,72,.16)}
+.lp-range::-moz-range-track{height:6px;background:rgba(22,42,72,.16)}
 .lp-range::-moz-range-progress{height:6px;background:var(--navy)}
 .lp-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;background:var(--navy);border:3px solid var(--card);box-shadow:0 0 0 1px var(--navy)}
 .lp-range::-moz-range-thumb{width:16px;height:16px;border-radius:0;background:var(--navy);border:3px solid var(--card);box-shadow:0 0 0 1px var(--navy)}
@@ -279,12 +284,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .lp-plan.is-pick{order:-1;animation:lp-pick-in .3s ease-out}
 }
 @keyframes lp-pick-in{from{opacity:.35;transform:translateY(10px)}}
-.lp-plan__fit{position:absolute;top:-13px;left:24px;background:var(--amber);color:var(--navy);font-size:13px;font-weight:600;padding:4px 10px}
+.lp-plan__fit{position:absolute;top:-13px;left:24px;background:var(--amber);color:var(--ink);font-size:13px;font-weight:600;padding:4px 10px}
 .lp-plan:not(.is-pick) .lp-plan__fit{display:none}
 .lp-plan__name{margin:0;font-size:20px;font-weight:600}
 .lp-plan__who{font-size:15px;color:var(--slate);margin-top:2px}
 .lp-plan__price{display:flex;align-items:baseline;gap:6px;margin-top:16px;font-size:16px;color:var(--mid)}
-.lp-plan__price strong{font:700 56px/1 var(--cond);color:var(--navy)}
+.lp-plan__price strong{font:700 56px/1 var(--cond);color:var(--ink)}
 .lp-plan__extra{font-size:15px;color:var(--mid);margin-top:6px}
 .lp-plan ul{list-style:none;padding:0;margin:20px 0 24px;display:flex;flex-direction:column;gap:9px;flex:1}
 .lp-plan li{display:flex;gap:10px;font-size:16px}
@@ -297,8 +302,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .lp-faq__list{border-top:1px solid var(--line)}
 .lp-faq__item{border-bottom:1px solid var(--line)}
 .lp-faq__item h3{margin:0;font:inherit}
-.lp-faq button{width:100%;min-height:44px;display:flex;align-items:center;gap:16px;padding:18px 4px;border:0;background:transparent;font:600 17px/1.35 "Barlow",system-ui,sans-serif;color:var(--navy);text-align:left;cursor:pointer}
-.lp-faq button:hover{background:rgba(18,46,80,.03)}
+.lp-faq button{width:100%;min-height:44px;display:flex;align-items:center;gap:16px;padding:18px 4px;border:0;background:transparent;font:600 17px/1.35 "Barlow",system-ui,sans-serif;color:var(--ink);text-align:left;cursor:pointer}
+.lp-faq button:hover{background:rgba(22,42,72,.03)}
 .lp-faq button span{flex:1}
 .lp-faq button svg{flex:none;transition:transform .15s}
 .lp-faq button[aria-expanded="true"] svg{transform:rotate(180deg)}
@@ -320,7 +325,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 @media (min-width:900px){
   .lp-row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lp-row--flip .lp-row__text{order:2}
-  /* A panel on the left runs off the left edge, its orange corner on the inside. */
+  /* A panel on the left runs off the left edge, its amber corner on the inside. */
   /* The phones sit inside the panel (the browser shots overhang theirs):
      clear of its inner edge and centred on the navy. */
   .lp-row--flip .lp-panel{padding:48px 108px 48px 36px;margin-left:calc(-1 * max(var(--pad), (100vw - 1180px) / 2))}

@@ -4,9 +4,28 @@
 @use 'variables' as *;
 
 .c-hero {
+  position: relative;
+  isolation: isolate; // keeps the graph paper behind the hero's own content
   padding: min(16vw, 7rem) 0 $section-padding-y;
-  background: $color-bg;
+  background: $color-cream;
   overflow: hidden; // the media panel bleeds right
+
+  // The app's graph paper (the layer behind its page headers): 24px squares
+  // in a faint ink line, fading out toward the bottom.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient($color-grid-line 1px, transparent 1px),
+      linear-gradient(90deg, $color-grid-line 1px, transparent 1px);
+    background-size: $grid-size $grid-size;
+    background-position: center top;
+    -webkit-mask-image: linear-gradient(#000 45%, transparent);
+    mask-image: linear-gradient(#000 45%, transparent);
+  }
 }
 
 .c-hero__heading {
@@ -20,7 +39,7 @@
   font-size: min(13vw, 68px);
 }
 
-// The *highlighted* word: an orange bar behind its lower half.
+// The *highlighted* word: an amber bar behind its lower half (the logo's corner colour).
 .c-hero__mark {
   background: linear-gradient(
     transparent 58%,
@@ -56,7 +75,8 @@
   }
 }
 
-// Navy panel behind the product shot, with the logo's orange corner.
+// Navy panel behind the product shot, with the logo's amber corner
+// (the app's sign-in panel).
 .c-hero__media {
   position: relative;
   padding: 2.5rem 0 2.5rem 2rem;

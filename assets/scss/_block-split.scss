@@ -18,10 +18,25 @@
   box-shadow: 0 24px 60px rgba($color-navy, 0.12);
 }
 
-// Stand-in until a screenshot is added: a calm navy panel, not an empty gap.
+// Stand-in until a screenshot is added: a navy panel on the app's graph
+// paper, with the logo's amber corner, not an empty gap.
 .c-split__placeholder {
+  position: relative;
   aspect-ratio: 4 / 3;
   background:
-    linear-gradient(135deg, rgba($color-white, 0.06) 25%, transparent 25%) 0 0 / 24px 24px,
-    $color-navy-700;
+    linear-gradient(rgba($color-white, 0.06) 1px, transparent 1px) 0 0 / #{$grid-size} #{$grid-size},
+    linear-gradient(90deg, rgba($color-white, 0.06) 1px, transparent 1px) 0 0 / #{$grid-size}
+      #{$grid-size},
+    $color-navy;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3.25rem;
+    height: 3.25rem;
+    background: $color-orange;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
 }

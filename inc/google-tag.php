@@ -48,19 +48,19 @@ function framework_cookieyes_tag(): string {
  */
 function framework_cookieyes_style(): string {
     return '<style id="cky-brand">' . <<<'CSS'
-.cky-consent-bar,.cky-preference-center{background-color:#fffdf9!important;border:1px solid #dcd5c9!important;border-radius:0!important;color:#122e50!important;font-family:"Barlow",system-ui,sans-serif!important}
-.cky-title,.cky-notice-des,.cky-notice-des p,.cky-preference-title,.cky-preference-content-wrapper,.cky-accordion-btn,.cky-accordion-header-des,.cky-accordion-header-des p,.cky-audit-table,[data-cky-tag="powered-by"]{color:#122e50!important}
-.cky-title,.cky-preference-title{font-family:"Barlow Condensed",system-ui,sans-serif!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:uppercase!important}
-.cky-notice-des a,.cky-preference-content-wrapper a,.cky-show-desc-btn,.cky-show-desc-btn:hover{color:#294867!important}
-.cky-btn{border-radius:0!important;font-family:"Barlow Condensed",system-ui,sans-serif!important;font-weight:700!important;letter-spacing:.04em!important;text-transform:uppercase!important}
-.cky-btn-accept,.cky-btn-reject{background-color:#ffa405!important;border-color:#ffa405!important;color:#122e50!important;opacity:1!important}
-.cky-btn-accept:hover,.cky-btn-reject:hover{background-color:#e69404!important;border-color:#e69404!important}
-.cky-btn-customize,.cky-btn-preferences{background-color:transparent!important;border-color:#122e50!important;color:#122e50!important;opacity:1!important}
-.cky-btn-customize:hover,.cky-btn-preferences:hover{background-color:#f6f1e9!important}
-.cky-audit-table{background-color:#f6f1e9!important;border-color:#dcd5c9!important;border-radius:0!important}
-.cky-switch input:checked{background-color:#122e50!important}
-.cky-horizontal-separator,.cky-accordion,.cky-footer-shadow{border-color:#dcd5c9!important}
-.cky-btn-revisit-wrapper{background-color:#122e50!important}
+.cky-consent-bar,.cky-preference-center{background-color:#ffffff!important;border:1px solid rgba(22,42,72,.16)!important;border-radius:0!important;color:#18202b!important;font-family:"Barlow",system-ui,sans-serif!important}
+.cky-title,.cky-notice-des,.cky-notice-des p,.cky-preference-title,.cky-preference-content-wrapper,.cky-accordion-btn,.cky-accordion-header-des,.cky-accordion-header-des p,.cky-audit-table,[data-cky-tag="powered-by"]{color:#18202b!important}
+.cky-title,.cky-preference-title{font-family:"Barlow Condensed",system-ui,sans-serif!important;font-weight:700!important;letter-spacing:0!important;text-transform:none!important}
+.cky-notice-des a,.cky-preference-content-wrapper a,.cky-show-desc-btn,.cky-show-desc-btn:hover{color:#174ca8!important}
+.cky-btn{border-radius:0!important;font-family:"Barlow",system-ui,sans-serif!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+.cky-btn-accept,.cky-btn-reject{background-color:#1f5fd1!important;border-color:#1f5fd1!important;color:#ffffff!important;opacity:1!important}
+.cky-btn-accept:hover,.cky-btn-reject:hover{background-color:#174ca8!important;border-color:#174ca8!important}
+.cky-btn-customize,.cky-btn-preferences{background-color:#ffffff!important;border-color:rgba(24,32,43,.25)!important;color:#18202b!important;opacity:1!important}
+.cky-btn-customize:hover,.cky-btn-preferences:hover{background-color:#f4f6f9!important}
+.cky-audit-table{background-color:#f4f6f9!important;border-color:rgba(22,42,72,.16)!important;border-radius:0!important}
+.cky-switch input:checked{background-color:#163a78!important}
+.cky-horizontal-separator,.cky-accordion,.cky-footer-shadow{border-color:rgba(22,42,72,.16)!important}
+.cky-btn-revisit-wrapper{background-color:#163a78!important}
 CSS
         . "</style>\n";
 }

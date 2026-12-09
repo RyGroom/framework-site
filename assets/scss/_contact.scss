@@ -46,13 +46,13 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: 0;
   background: $color-navy;
   color: $color-white;
   font-size: 1.15rem;
 }
 
-// The form card: white panel with the logo's orange corner.
+// The form card: white panel with the logo's amber corner.
 .c-contact__card {
   position: relative;
   padding: min(7vw, 2.75rem);
@@ -85,20 +85,20 @@
     --bs-gutter-y: 0;
   }
 
+  // The app's form labels: Barlow 600, sentence case.
   label {
     display: block;
     width: 100%;
-    font-family: $font-heading;
-    -webkit-font-smoothing: antialiased;
-    font-size: $font-size-sm;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: $color-navy;
+    font-family: $font-body;
+    font-size: 0.9375rem;
+    font-weight: $font-weight-ui;
+    letter-spacing: 0;
+    text-transform: none;
+    color: $color-ink;
   }
 
   .c-form__optional {
-    font-weight: 600;
+    font-weight: 400;
     letter-spacing: 0;
     text-transform: none;
     color: $color-navy-400;
@@ -116,6 +116,7 @@
   textarea {
     display: block;
     width: 100%;
+    min-height: 52px; // the app's field height
     padding: 0.7rem 0.9rem;
     // Controls sit inside the label; reset its condensed caps.
     font-family: $font-body;
@@ -126,23 +127,24 @@
     -webkit-font-smoothing: auto;
     color: $color-text;
     background: $color-card;
-    border: 1px solid rgba($color-navy, 0.28);
+    border: 1px solid rgba($color-ink, 0.25);
     border-radius: $radius;
     transition:
       border-color 0.15s,
       box-shadow 0.15s;
 
+    // The app's focus: a 2px blue ring, offset.
     &:focus {
-      outline: none;
-      border-color: $color-navy;
-      box-shadow: 0 0 0 3px rgba($color-orange, 0.45);
+      outline: 2px solid $color-focus;
+      outline-offset: 2px;
+      border-color: rgba($color-ink, 0.4);
     }
   }
 
   select {
     appearance: none;
     padding-right: 2.5rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23122e50' stroke-width='2'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2318202b' stroke-width='2'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.9rem center;
   }
@@ -156,8 +158,10 @@
     color: $color-navy-400;
   }
 
+  // No red in the brand: an amber edge, and the words in dark amber.
   .wpcf7-not-valid {
-    border-color: #b42318;
+    border-color: $color-orange-600;
+    box-shadow: inset 3px 0 0 $color-orange;
   }
 
   .wpcf7-not-valid-tip {
@@ -167,7 +171,7 @@
     letter-spacing: 0;
     text-transform: none;
     font-size: $font-size-sm;
-    color: #b42318;
+    color: $color-attn-text;
   }
 
   .c-form__actions {
@@ -202,11 +206,11 @@
   }
 
   form.sent .wpcf7-response-output {
-    border-left-color: #2e7d32;
+    border-left-color: $color-blue;
   }
 
   form.invalid .wpcf7-response-output,
   form.failed .wpcf7-response-output {
-    border-left-color: #b42318;
+    border-left-color: $color-orange;
   }
 }

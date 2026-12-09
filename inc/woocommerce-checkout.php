@@ -234,22 +234,22 @@ add_filter( 'wc_stripe_upe_params', function ( array $params ): array {
         'variables' => [
             'fontFamily'           => 'Barlow, system-ui, sans-serif',
             'fontSizeBase'         => '16px',
-            'colorPrimary'         => '#122e50',
-            'colorText'            => '#122e50',
-            'colorTextSecondary'   => '#5f7c99',
-            'colorTextPlaceholder' => '#5f7c99',
+            'colorPrimary'         => '#1f5fd1',
+            'colorText'            => '#18202b',
+            'colorTextSecondary'   => '#3b4f6e',
+            'colorTextPlaceholder' => '#4a5565',
             'colorBackground'      => '#ffffff',
-            'colorDanger'          => '#b3261e',
+            'colorDanger'          => '#8a3d07', // no red in the brand: the app's amber text
             'borderRadius'         => '0px',
             'spacingUnit'          => '4px',
         ],
         'rules'     => [
-            '.Input'          => [ 'border' => '1px solid rgba(18,46,80,.22)', 'boxShadow' => 'none', 'padding' => '12px 13px', 'fontSize' => '16px' ],
-            '.Input:focus'    => [ 'border' => '1px solid #122e50', 'boxShadow' => '0 0 0 1px #122e50' ],
-            // The site's form-label style: condensed caps.
-            '.Label'          => [ 'fontFamily' => '"Barlow Condensed", system-ui, sans-serif', 'fontSize' => '14px', 'fontWeight' => '700', 'letterSpacing' => '0.06em', 'textTransform' => 'uppercase', 'color' => '#122e50' ],
-            '.Tab'            => [ 'border' => '1px solid rgba(18,46,80,.22)', 'boxShadow' => 'none' ],
-            '.Tab--selected'  => [ 'border' => '1px solid #122e50', 'boxShadow' => '0 0 0 1px #122e50' ],
+            '.Input'          => [ 'border' => '1px solid rgba(24,32,43,.25)', 'boxShadow' => 'none', 'padding' => '14px 13px', 'fontSize' => '16px' ],
+            '.Input:focus'    => [ 'border' => '1px solid rgba(24,32,43,.4)', 'boxShadow' => '0 0 0 2px #1f5fd1' ],
+            // The site's form-label style: the app's, Barlow 600 in sentence case.
+            '.Label'          => [ 'fontFamily' => 'Barlow, system-ui, sans-serif', 'fontSize' => '15px', 'fontWeight' => '600', 'color' => '#18202b' ],
+            '.Tab'            => [ 'border' => '1px solid rgba(24,32,43,.25)', 'boxShadow' => 'none' ],
+            '.Tab--selected'  => [ 'border' => '1px solid #163a78', 'boxShadow' => '0 0 0 1px #163a78' ],
             '.Error'          => [ 'fontSize' => '14px' ],
         ],
     ];

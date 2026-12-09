@@ -1,11 +1,11 @@
 // ==========================================================================
-// Block — Call to action (navy band)
+// Block — Call to action (navy band): solid navy, like the app's sign-in panel.
 // ==========================================================================
 @use 'variables' as *;
 
 .c-cta {
   padding: $section-padding-y 0;
-  background: $color-dark-bg;
+  background: $color-dark-bg; // plain navy: no graph paper or amber corner here
   color: $color-dark-text;
 }
 
@@ -16,5 +16,23 @@
 }
 
 .c-cta__text {
-  color: rgba($color-dark-text, 0.8);
+  color: $color-on-navy-muted;
+}
+
+// On navy the main button is white (blue on navy is too quiet); the second
+// one keeps its white hairline.
+.c-cta .btn-primary {
+  --bs-btn-color: #{$color-ink};
+  --bs-btn-bg: #{$color-white};
+  --bs-btn-border-color: #{$color-white};
+  --bs-btn-hover-color: #{$color-ink};
+  --bs-btn-hover-bg: #{$color-cream};
+  --bs-btn-hover-border-color: #{$color-cream};
+  --bs-btn-active-color: #{$color-ink};
+  --bs-btn-active-bg: #{$color-surface};
+  --bs-btn-active-border-color: #{$color-surface};
+}
+
+.c-cta :focus-visible {
+  outline-color: $color-white;
 }

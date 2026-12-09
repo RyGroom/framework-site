@@ -14,9 +14,9 @@ h4,
   font-family: $font-heading;
   -webkit-font-smoothing: antialiased; // condensed display type renders too heavy without it
   font-weight: $font-weight-heading;
-  color: $color-navy;
+  color: $color-ink;
   line-height: 1.05;
-  letter-spacing: -0.005em;
+  letter-spacing: 0; // the app's titles: condensed, sentence case, no tracking
 }
 
 .lead {
@@ -26,14 +26,31 @@ h4,
   max-width: $measure;
 }
 
-// Small caps label above a heading — the only place all-caps is used.
+// The kicker above a heading, like the app's date line over a page title
+// ("WEDNESDAY, DECEMBER 9"): condensed caps with a short amber tick before it,
+// the logo's corner colour. The only place all-caps is used.
 .c-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
   margin-bottom: $space-2;
   font-family: $font-heading;
   -webkit-font-smoothing: antialiased; // condensed display type renders too heavy without it
-  font-size: $font-size-sm;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: $color-navy-700;
+
+  &::before {
+    content: '';
+    flex: 0 0 auto;
+    width: 0.625rem;
+    height: 0.625rem;
+    background: $color-orange;
+  }
+}
+
+.text-center .c-eyebrow {
+  justify-content: center;
 }

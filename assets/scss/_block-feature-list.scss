@@ -29,7 +29,7 @@
   height: 38px;
   background: $color-navy;
   color: $color-white;
-  border-radius: 9px;
+  border-radius: 0;
   font-size: 1.15rem;
 }
 
@@ -62,7 +62,6 @@
       border-top: 0;
     }
   }
-
 }
 
 .c-feature-list__tag {
@@ -81,18 +80,16 @@
 .c-feature-list__more {
   display: inline-block;
   margin-top: $space-3;
-  font-family: $font-heading;
-  -webkit-font-smoothing: antialiased; // condensed display type renders too heavy without it
-  font-size: $font-size-sm;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: $color-navy;
+  font-family: $font-body;
+  font-size: 0.9375rem;
+  font-weight: $font-weight-ui;
+  letter-spacing: 0;
+  text-transform: none;
+  color: $color-blue-600;
   text-decoration: none;
 
   .bi {
     margin-left: 0.25rem;
-    color: $color-orange-600;
+    color: $color-blue;
   }
-
 }

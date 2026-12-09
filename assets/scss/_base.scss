@@ -10,15 +10,17 @@
   --bs-body-line-height: #{$line-height-base};
   --bs-body-color: #{$color-text};
   --bs-body-bg: #{$color-bg};
-  --bs-emphasis-color: #{$color-navy};
+  --bs-emphasis-color: #{$color-ink};
   --bs-link-color: #{$color-link};
-  --bs-link-color-rgb: 41, 72, 103;
-  --bs-link-hover-color: #{$color-navy};
-  --bs-link-hover-color-rgb: 18, 46, 80;
+  --bs-link-color-rgb: 23, 76, 168;
+  --bs-link-hover-color: #{$color-ink};
+  --bs-link-hover-color-rgb: 24, 32, 43;
   --bs-border-color: #{$color-divider};
   --bs-border-radius: #{$radius};
   --bs-border-radius-lg: #{$radius};
-  --bs-focus-ring-color: #{rgba($color-orange, 0.45)};
+  --bs-focus-ring-color: #{rgba($color-blue, 0.45)};
+  --bs-secondary-bg: #{$color-cream};
+  --bs-tertiary-bg: #{$color-cream};
 }
 
 html {
@@ -39,7 +41,7 @@ a {
 
 // Visible focus everywhere — never removed without a replacement.
 :focus-visible {
-  outline: 3px solid $color-orange;
+  outline: 2px solid $color-focus; // the app's focus ring
   outline-offset: 2px;
 }
 
@@ -50,7 +52,7 @@ a {
   z-index: 2000;
   padding: $space-1 $space-2;
   background: $color-navy;
-  color: $color-cream;
+  color: $color-white;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -65,13 +67,13 @@ a {
   }
 }
 
-// Checklist tick: a heavy orange tick, sized to sit on the first line of a list
+// Checklist tick: a heavy blue tick (the app's check mark colour), sized to sit on the first line of a list
 // item (so wrapped items keep the tick at the top). Used by the Text + image and
 // All features blocks.
 .c-tick {
   flex: 0 0 auto;
   margin-top: 0.2em;
-  color: $color-orange-600;
+  color: $color-blue;
   font-size: 1.3rem;
   line-height: 1;
 
