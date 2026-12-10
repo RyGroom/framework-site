@@ -284,7 +284,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
   .lp-plan.is-pick{order:-1;animation:lp-pick-in .3s ease-out}
 }
 @keyframes lp-pick-in{from{opacity:.35;transform:translateY(10px)}}
-.lp-plan__fit{position:absolute;top:-13px;left:24px;background:var(--amber);color:var(--ink);font-size:13px;font-weight:600;padding:4px 10px}
+.lp-plan__fit{position:absolute;top:-13px;left:24px;background:var(--navy);color:#fff;font-size:13px;font-weight:600;padding:4px 10px}
 .lp-plan:not(.is-pick) .lp-plan__fit{display:none}
 .lp-plan__name{margin:0;font-size:20px;font-weight:600}
 .lp-plan__who{font-size:15px;color:var(--slate);margin-top:2px}

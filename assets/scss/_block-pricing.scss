@@ -35,8 +35,9 @@
   left: $space-4;
   margin: 0;
   padding: 0.25rem 0.625rem;
-  background: $color-orange;
-  color: $color-ink; // 5.6:1 on the amber
+  // A navy tab on the picked plan's navy border; white text, 11:1.
+  background: $color-navy;
+  color: $color-white;
   font-family: $font-heading;
   font-weight: 700;
   font-size: 0.8125rem;
