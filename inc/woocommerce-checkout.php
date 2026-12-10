@@ -96,7 +96,7 @@ function framework_checkout_free_payments(): ?int {
  * Worked out again whenever the cart changes (a code applied or removed),
  * through the Store API, so the page never has to reload.
  *
- * @return array{title:string, lead:string, button:string, terms:string, item:string}|null
+ * @return array{title:string, lead:string, button:string, terms:string, item:string, free_code?:bool}|null
  */
 function framework_checkout_texts(): ?array {
     $plan = framework_checkout_plan();
@@ -137,6 +137,9 @@ function framework_checkout_texts(): ?array {
         };
 
         return [
+            // Subscriptions' "From <next payment> $0.00/month" row reads as the
+            // price while a free-months code covers that payment; the lead says it.
+            'free_code' => (int) ( framework_checkout_free_payments() ?? 0 ) > 0,
             'title'  => $title,
             'lead'   => $from
                 ? sprintf(
@@ -360,6 +363,8 @@ add_action( 'wp_enqueue_scripts', function (): void {
         var key = t ? JSON.stringify(t) : null;
         if (!t || key === last) { return; }
         last = key;
+
+        document.body.classList.toggle('c-free-code', !!t.free_code);
 
         var title = document.querySelector('.c-content__title');
         if (title) { title.textContent = t.title; }

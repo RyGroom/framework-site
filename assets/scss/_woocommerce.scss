@@ -628,6 +628,11 @@ $co-slate: $color-navy-400;
     display: none;
   }
 
+  // A free-months code: the next payment is $0, so the row would read as the price.
+  .c-free-code & .wcs-recurring-totals-panel {
+    display: none;
+  }
+
   // Subtotal repeats the plan line; discounts and fees still show.
   .wp-block-woocommerce-checkout-order-summary-subtotal-block {
     display: none;

@@ -1703,6 +1703,9 @@ html.is-nav-open {
 .wp-block-woocommerce-checkout .wcs-recurring-totals-panel__details {
   display: none;
 }
+.c-free-code .wp-block-woocommerce-checkout .wcs-recurring-totals-panel {
+  display: none;
+}
 .wp-block-woocommerce-checkout .wp-block-woocommerce-checkout-order-summary-subtotal-block {
   display: none;
 }
