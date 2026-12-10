@@ -353,3 +353,25 @@ add_action( 'woocommerce_rest_insert_shop_subscription_object', function ( $subs
     $subscription->recalculate_coupons();
     $subscription->add_order_note( 'Coupons re-applied after a plan or login change from the app.' );
 }, 10, 3 );
+
+// The store's "new account" email is about billing, in Framework's words
+// (woocommerce/emails/customer-new-account.php). WooCommerce's stock subject
+// ("Your … account has been created!") is the most copied account email
+// around, and Gmail files it as spam.
+add_filter( 'woocommerce_email_subject_customer_new_account', function (): string {
+    return __( 'Your Framework billing account is set up', 'framework' );
+} );
+add_filter( 'woocommerce_email_heading_customer_new_account', function (): string {
+    return __( 'Your billing account', 'framework' );
+} );
+
+// Store emails (receipts, renewals, this new-account one) in the app's
+// colours rather than WooCommerce's purple: blue links and buttons, ink text.
+foreach ( [
+    'woocommerce_email_base_color'            => '#1F5FD1',
+    'woocommerce_email_background_color'      => '#F4F6F9',
+    'woocommerce_email_body_background_color' => '#FFFFFF',
+    'woocommerce_email_text_color'            => '#18202B',
+] as $framework_email_option => $framework_email_color ) {
+    add_filter( "pre_option_{$framework_email_option}", fn () => $framework_email_color );
+}
