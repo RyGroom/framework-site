@@ -14,7 +14,7 @@ get_header();
 
 $framework_embed = (string) get_post_meta( get_the_ID(), 'framework_sms_demo_embed', true );
 $framework_img   = get_template_directory_uri() . '/assets/img/sms/';
-$framework_img_v = '?v=20261203'; // bump when the screenshots are replaced
+$framework_img_v = '?v=20261210'; // bump when the screenshots are replaced
 $framework_terms = home_url( '/terms/#sms' );
 $framework_priv  = home_url( '/privacy/#text-messages' );
 ?>

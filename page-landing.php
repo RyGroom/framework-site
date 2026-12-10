@@ -57,7 +57,7 @@ $lp_default_plan = FRAMEWORK_LP_DEFAULT_SEATS > 1 ? 'crew' : 'individual';
 $lp_noindex = defined( 'FRAMEWORK_LANDING_NOINDEX' ) ? (bool) FRAMEWORK_LANDING_NOINDEX : true;
 $lp_theme   = get_template_directory_uri();
 $lp_img     = $lp_theme . '/assets/img/landing/';
-$lp_v       = '?v=20261203b'; // bump when the screenshots are replaced, so browsers fetch the new files
+$lp_v       = '?v=20261210'; // bump when the screenshots are replaced, so browsers fetch the new files
 $lp_font    = $lp_theme . '/assets/fonts/';
 $lp_url     = get_permalink();
 
@@ -460,7 +460,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
                     <?php if ( $lp_i === 1 ) : ?>
                         <div class="lp-panel lp-phones">
                             <div class="lp-phone"><div class="lp-phone__screen"><?php echo $lp_picture( 'crew-offline', 'Crew app with no signal: an Offline notice says actions are saved on this phone', false, '(min-width: 640px) 230px, 42vw' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div></div>
-                            <div class="lp-phone"><div class="lp-phone__screen"><?php echo $lp_picture( 'crew-clock', 'Clock page: on the clock for 5:13, stamped at the shop with GPS', false, '(min-width: 640px) 200px, 42vw' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div></div>
+                            <div class="lp-phone"><div class="lp-phone__screen"><?php echo $lp_picture( 'crew-clock', 'Clock page: on the clock for 3h 48m since 6:52 AM, with the time spent on each job', false, '(min-width: 640px) 200px, 42vw' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div></div>
                         </div>
                     <?php else : ?>
                         <div class="lp-panel">
@@ -468,7 +468,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
                                 <div class="lp-browser__bar" aria-hidden="true"><i></i><i></i><i></i></div>
                                 <?php
                                 echo $lp_i === 0 // phpcs:ignore WordPress.Security.EscapeOutput
-                                    ? $lp_picture( 'route', 'Route page: the crew’s stops on a map, in driving order, with the drive time to each stop', true, '(min-width: 1180px) 514px, (min-width: 900px) 44vw, calc(100vw - 72px)' )
+                                    ? $lp_picture( 'route', 'Route page: every crew’s stops on one map, in driving order, with the drive time to each stop', true, '(min-width: 1180px) 514px, (min-width: 900px) 44vw, calc(100vw - 72px)' )
                                     : $lp_picture( 'invoices', 'Invoices and estimates list with status filters, issue dates, due dates and balances', true, '(min-width: 1180px) 514px, (min-width: 900px) 44vw, calc(100vw - 72px)' );
                                 ?>
                             </div>
