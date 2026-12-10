@@ -944,3 +944,26 @@ $co-slate: $color-navy-400;
     }
   }
 }
+
+// Signed out at My Account, when the app signs customers in here.
+.c-handoff-login {
+  max-width: 480px;
+
+  .c-handoff-login__text {
+    color: $color-navy-700;
+  }
+
+  .c-handoff-login__admin {
+    margin-top: 24px;
+    font-size: 14px;
+
+    a {
+      color: $color-navy-700;
+    }
+  }
+}
+
+// Customers have no store password to change (it comes with the app's sign-in).
+.c-handoff-customer .woocommerce-EditAccountForm fieldset {
+  display: none;
+}

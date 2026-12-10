@@ -1965,6 +1965,24 @@ html.is-nav-open {
   text-decoration: underline;
 }
 
+.c-handoff-login {
+  max-width: 480px;
+}
+.c-handoff-login .c-handoff-login__text {
+  color: #3b4f6e;
+}
+.c-handoff-login .c-handoff-login__admin {
+  margin-top: 24px;
+  font-size: 14px;
+}
+.c-handoff-login .c-handoff-login__admin a {
+  color: #3b4f6e;
+}
+
+.c-handoff-customer .woocommerce-EditAccountForm fieldset {
+  display: none;
+}
+
 .has-motion :is(.c-hero .row > *, .c-section__head, .c-pricing__intro, .c-pricing__note, .c-split .row > *, .c-feature-grid .row > *, .c-feature-list .row > *, .c-pricing .row > *, .c-steps ol > li, .c-faq .col-lg-8 > *, .c-text .c-content__inner, .c-cta .container > *) {
   opacity: 0;
   transform: translateY(12px);
