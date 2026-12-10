@@ -45,10 +45,15 @@
   font-size: $font-size-sm;
 }
 
-.c-footer__legal li {
-  display: inline-block;
+// A wrapping row with even gaps: a link that wraps to a new line on a phone
+// starts flush left (a margin on every link but the first kept the wrapped
+// one indented).
+.c-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2 $space-3;
+}
 
-  & + li {
-    margin-left: $space-3;
-  }
+.c-footer__legal li {
+  margin: 0;
 }

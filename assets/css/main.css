@@ -417,11 +417,14 @@ html.is-nav-open {
   font-size: 0.875rem;
 }
 
-.c-footer__legal li {
-  display: inline-block;
+.c-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
 }
-.c-footer__legal li + li {
-  margin-left: 1.5rem;
+
+.c-footer__legal li {
+  margin: 0;
 }
 
 .c-content {
