@@ -675,6 +675,69 @@ $co-slate: $color-navy-400;
     .wc-block-components-panel__content {
       padding-top: 10px;
     }
+
+    // The code field and its button on one line, the same height; Apply is a
+    // plain secondary button, not a second big call to action.
+    .wc-block-components-totals-coupon__form {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .wc-block-components-totals-coupon__input.wc-block-components-text-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      margin: 0;
+
+      label {
+        font-size: 14px;
+        margin-bottom: 6px;
+      }
+
+      input[type],
+      input[type]:focus {
+        height: 44px;
+        min-height: 44px;
+      }
+    }
+
+    .wc-block-components-totals-coupon__button,
+    .wc-block-components-totals-coupon__button.contained {
+      flex: none;
+      width: auto;
+      height: 44px;
+      min-height: 44px;
+      padding: 0 18px;
+      font-family: $font-body;
+      font-size: 15px;
+      font-weight: $font-weight-ui;
+      letter-spacing: 0;
+      text-transform: none;
+      color: $color-ink;
+      background: $color-white;
+      border: 1px solid $color-divider;
+      border-radius: 0;
+      box-shadow: none;
+
+      &:hover:not(:disabled),
+      &:focus-visible {
+        color: $color-blue;
+        border-color: $color-blue;
+        background: $color-white;
+      }
+
+      &:disabled {
+        color: $color-text-muted;
+        opacity: 0.6;
+        background: $color-white;
+      }
+    }
+  }
+
+  // Room between the coupon link (or form) and the line above the total.
+  // (The extra class outranks WooCommerce's own padding: 0 on the totals wrappers.)
+  .checkout-order-summary-block-fill .wp-block-woocommerce-checkout-order-summary-coupon-form-block.wc-block-components-totals-wrapper {
+    padding-bottom: 16px;
   }
 
   // ── The button ───────────────────────────────────────────────────────────
