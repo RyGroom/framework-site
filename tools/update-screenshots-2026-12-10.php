@@ -38,42 +38,45 @@ $skipped = 0;
 // page slug => [ section image meta key, image name (any earlier version), new file ]
 $swaps = [
     [ 'clients-office', 'sections_0_image', 'clients-hero', 'clients-hero-2026-12-10.png' ],
-    [ 'clients-office', 'sections_1_image', 'clients-show', 'clients-show-2026-12-10.png' ],
-    [ 'clients-office', 'sections_2_image', 'clients-list', 'clients-list-2026-12-10.png' ],
-    [ 'clients-office', 'sections_3_image', 'clients-money', 'clients-money-2026-12-10.png' ],
-    [ 'clients-office', 'sections_4_image', 'clients-team', 'clients-team-2026-12-10.png' ],
+    [ 'clients-office', 'sections_1_image', 'clients-show', 'clients-show-2026-12-10c.png' ],
+    [ 'clients-office', 'sections_2_image', 'clients-list', 'clients-list-2026-12-10c.png' ],
+    [ 'clients-office', 'sections_3_image', 'clients-money', 'clients-money-2026-12-10c.png' ],
+    [ 'clients-office', 'sections_4_image', 'clients-team', 'clients-team-2026-12-10c.png' ],
     [ 'crew-app', 'sections_0_image', 'crew-app-hero', 'crew-app-hero-2026-12-10.png' ],
-    [ 'crew-app', 'sections_1_image', 'crew-app-day', 'crew-app-day-2026-12-10.png' ],
-    [ 'crew-app', 'sections_2_image', 'crew-app-job', 'crew-app-job-2026-12-10.png' ],
-    [ 'crew-app', 'sections_3_image', 'crew-app-proof', 'crew-app-proof-2026-12-10b.png' ],
-    [ 'crew-app', 'sections_4_image', 'crew-app-offline', 'crew-app-offline-2026-12-10b.png' ],
-    [ 'crew-app', 'sections_5_image', 'crew-app-time', 'crew-app-time-2026-12-10.png' ],
+    [ 'crew-app', 'sections_1_image', 'crew-app-day', 'crew-app-day-2026-12-10c.png' ],
+    [ 'crew-app', 'sections_2_image', 'crew-app-job', 'crew-app-job-2026-12-10c.png' ],
+    [ 'crew-app', 'sections_3_image', 'crew-app-proof', 'crew-app-proof-2026-12-10c.png' ],
+    [ 'crew-app', 'sections_4_image', 'crew-app-offline', 'crew-app-offline-2026-12-10c.png' ],
+    [ 'crew-app', 'sections_5_image', 'crew-app-time', 'crew-app-time-2026-12-10c.png' ],
     [ 'estimates-invoices', 'sections_0_image', 'estimates-hero', 'estimates-hero-2026-12-10.png' ],
-    [ 'estimates-invoices', 'sections_1_image', 'estimates-options', 'estimates-options-2026-12-10.png' ],
-    [ 'estimates-invoices', 'sections_2_image', 'estimates-signed', 'estimates-signed-2026-12-10.png' ],
-    [ 'estimates-invoices', 'sections_3_image', 'estimates-paid', 'estimates-paid-2026-12-10.png' ],
-    [ 'estimates-invoices', 'sections_4_image', 'estimates-chase', 'estimates-chase-2026-12-10.png' ],
+    [ 'estimates-invoices', 'sections_1_image', 'estimates-options', 'estimates-options-2026-12-10c.png' ],
+    [ 'estimates-invoices', 'sections_2_image', 'estimates-signed', 'estimates-signed-2026-12-10c.png' ],
+    [ 'estimates-invoices', 'sections_3_image', 'estimates-paid', 'estimates-paid-2026-12-10c.png' ],
+    [ 'estimates-invoices', 'sections_4_image', 'estimates-chase', 'estimates-chase-2026-12-10c.png' ],
     [ 'home', 'sections_0_image', 'framework-app-hero', 'framework-app-hero-2026-12-10.png' ],
+    // Filled by \$fills on the first run; later versions swap in like the rest.
+    [ 'home', 'sections_2_image', 'home-crew', 'home-crew-2026-12-10c.png' ],
+    [ 'home', 'sections_3_image', 'home-office', 'home-office-2026-12-10c.png' ],
     [ 'routes-map', 'sections_0_image', 'routes-hero', 'routes-hero-2026-12-10.png' ],
-    [ 'routes-map', 'sections_1_image', 'routes-board', 'routes-board-2026-12-10.png' ],
-    [ 'routes-map', 'sections_2_image', 'routes-opt', 'routes-opt-2026-12-10.png' ],
-    [ 'routes-map', 'sections_3_image', 'routes-travel', 'routes-travel-2026-12-10.png' ],
+    [ 'routes-map', 'sections_1_image', 'routes-board', 'routes-board-2026-12-10c.png' ],
+    [ 'routes-map', 'sections_2_image', 'routes-opt', 'routes-opt-2026-12-10c.png' ],
+    [ 'routes-map', 'sections_3_image', 'routes-travel', 'routes-travel-2026-12-10c.png' ],
     [ 'scheduling-dispatch', 'sections_0_image', 'scheduling-hero', 'scheduling-hero-2026-12-10.png' ],
-    [ 'scheduling-dispatch', 'sections_1_image', 'scheduling-calendar', 'scheduling-calendar-2026-12-10.png' ],
-    [ 'scheduling-dispatch', 'sections_2_image', 'scheduling-dispatch', 'scheduling-dispatch-2026-12-10.png' ],
-    [ 'scheduling-dispatch', 'sections_3_image', 'scheduling-smart', 'scheduling-smart-2026-12-10.png' ],
-    [ 'scheduling-dispatch', 'sections_4_image', 'scheduling-series', 'scheduling-series-2026-12-10.png' ],
+    [ 'scheduling-dispatch', 'sections_1_image', 'scheduling-calendar', 'scheduling-calendar-2026-12-10c.png' ],
+    [ 'scheduling-dispatch', 'sections_2_image', 'scheduling-dispatch', 'scheduling-dispatch-2026-12-10c.png' ],
+    [ 'scheduling-dispatch', 'sections_3_image', 'scheduling-smart', 'scheduling-smart-2026-12-10c.png' ],
+    [ 'scheduling-dispatch', 'sections_4_image', 'scheduling-series', 'scheduling-series-2026-12-10c.png' ],
     [ 'time-payroll', 'sections_0_image', 'time-hero', 'time-hero-2026-12-10.png' ],
-    [ 'time-payroll', 'sections_1_image', 'time-clock', 'time-clock-2026-12-10.png' ],
-    [ 'time-payroll', 'sections_2_image', 'time-sheets', 'time-sheets-2026-12-10.png' ],
-    [ 'time-payroll', 'sections_3_image', 'time-payroll', 'time-payroll-2026-12-10.png' ],
-    [ 'time-payroll', 'sections_4_image', 'time-off', 'time-off-2026-12-10.png' ],
+    [ 'time-payroll', 'sections_1_image', 'time-clock', 'time-clock-2026-12-10c.png' ],
+    [ 'time-payroll', 'sections_2_image', 'time-sheets', 'time-sheets-2026-12-10c.png' ],
+    [ 'time-payroll', 'sections_3_image', 'time-payroll', 'time-payroll-2026-12-10c.png' ],
+    [ 'time-payroll', 'sections_4_image', 'time-off', 'time-off-2026-12-10c.png' ],
 ];
 
 // Sections with no image yet: page slug => [ section image meta key, new file, alt text ].
 $fills = [
-    [ 'home', 'sections_2_image', 'home-crew-2026-12-10.png', 'The Framework crew app on two phones: today\'s stops in order, and the crew\'s route on a map.' ],
-    [ 'home', 'sections_3_image', 'home-office-2026-12-10.png', 'Framework\'s financial report: this month\'s revenue, costs and profit, and money owed.' ],
+    [ 'home', 'sections_2_image', 'home-crew-2026-12-10c.png', 'The Framework crew app on two phones: today\'s stops in order, and the crew\'s route on a map.' ],
+    [ 'home', 'sections_3_image', 'home-office-2026-12-10c.png', 'Framework\'s financial report: this month\'s revenue, costs and profit, and money owed.' ],
 ];
 
 foreach ( $fills as [ $slug, $key, $new_file, $alt ] ) {
@@ -139,7 +142,7 @@ foreach ( $swaps as [ $slug, $key, $old_name, $new_file ] ) {
     }
     // Any earlier version of this image: the original, -2026-11, -2026-12,
     // -2026-12-03 or -2026-12-03b, plus WordPress's "-1" style suffixes.
-    if ( ! preg_match( '/^' . preg_quote( $old_name, '/' ) . '(-2026-1[12](-\d{2}b?)?)?(-\d+)?$/', $base ) ) {
+    if ( ! preg_match( '/^' . preg_quote( $old_name, '/' ) . '(-2026-1[12](-\d{2}[a-z]?)?)?(-\d+)?$/', $base ) ) {
         $skipped++;
         WP_CLI::log( "  SKIPPED (section now shows '" . ( $base ?: 'nothing' ) . "', expected '$old_name'): $slug $key" );
         continue;
