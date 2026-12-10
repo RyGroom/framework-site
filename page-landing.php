@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 
 const FRAMEWORK_LP_PRICE_INDIVIDUAL = 69;
 const FRAMEWORK_LP_PRICE_CREW       = 149;
-const FRAMEWORK_LP_CREW_SEATS       = 6;
+const FRAMEWORK_LP_CREW_SEATS       = 4;
 const FRAMEWORK_LP_EXTRA_SEAT       = 15;
 const FRAMEWORK_LP_DEFAULT_SEATS    = 4;
 
