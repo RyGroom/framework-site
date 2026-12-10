@@ -9,6 +9,7 @@ require_once get_template_directory() . '/inc/acf-fields.php';
 require_once get_template_directory() . '/inc/texting-feature.php';
 require_once get_template_directory() . '/inc/woocommerce.php';
 require_once get_template_directory() . '/inc/woocommerce-checkout.php';
+require_once get_template_directory() . '/inc/woocommerce-account.php';
 require_once get_template_directory() . '/inc/app-handoff.php';
 require_once get_template_directory() . '/inc/google-tag.php';
 require_once get_template_directory() . '/inc/subscription-analytics.php';

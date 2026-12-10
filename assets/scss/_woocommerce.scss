@@ -70,62 +70,313 @@
 }
 
 // ── Account menu ───────────────────────────────────────────────────────────
+// Tabs and labels: inc/woocommerce-account.php. Desktop: a side list with the
+// app's selected state (light blue band, blue text). Phones: one row that
+// scrolls sideways only, its current tab underlined in blue.
+$acct-line: #c9d2de; // the app's card edge
+
 .woocommerce-MyAccount-navigation {
   ul {
     list-style: none;
     margin: 0 0 $space-4;
     padding: 0;
-    border-left: 1px solid $color-divider;
   }
 
   li a {
     display: block;
-    padding: 0.4rem $space-2;
-    margin-left: -1px;
-    border-left: 3px solid transparent;
+    padding: 0.6rem 0.85rem;
     color: $color-text;
+    font-weight: 500;
     text-decoration: none;
     transition:
-      border-color $transition,
+      background-color $transition,
       color $transition;
 
     &:hover {
-      border-left-color: $color-divider;
-      color: $color-navy-700;
+      background: $color-cream;
+      color: $color-ink;
     }
   }
 
   li.is-active a {
-    border-left-color: $color-cta;
+    background: $color-blue-100;
+    color: $color-blue-600;
     font-weight: 600;
   }
 
-  // Phones: one row of tabs that scrolls sideways instead of a long list.
   @media (max-width: 767.98px) {
     ul {
       display: flex;
-      gap: $space-1;
+      gap: 0;
+      // Sideways only: nothing may be taller than the row (a tab pulled 1px
+      // over the line used to make it drag up and down too).
       overflow-x: auto;
-      border-left: 0;
-      border-bottom: 1px solid $color-divider;
-      margin-bottom: $space-3;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      margin: 0 0 $space-3;
+      padding-right: $space-3; // clear of the fade at the end
+      box-shadow: inset 0 -1px 0 $color-divider;
+      -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - #{$space-3}), transparent);
+      mask-image: linear-gradient(90deg, #000 calc(100% - #{$space-3}), transparent);
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    li {
+      flex: none;
     }
 
     li a {
       white-space: nowrap;
-      margin: 0 0 -1px;
-      padding: 0.5rem 0.25rem;
-      border-left: 0;
-      border-bottom: 3px solid transparent;
+      padding: 0.7rem 0.8rem;
 
       &:hover {
-        border-bottom-color: $color-divider;
+        background: none;
       }
     }
 
     li.is-active a {
-      border-bottom-color: $color-cta;
+      background: none;
+      color: $color-ink;
+      box-shadow: inset 0 -3px 0 $color-cta;
     }
+  }
+}
+
+// ── Overview (woocommerce/myaccount/dashboard.php) ─────────────────────────
+.c-account-hello {
+  margin: 0 0 $space-3;
+  color: $color-text-muted;
+}
+
+.c-account-card {
+  background: $color-card;
+  border: 1px solid $acct-line;
+  padding: $space-3;
+}
+
+.c-account-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-1 $space-2;
+}
+
+// Page body headings get room above them (_content.scss); not inside a card.
+.c-account-card .c-account-card__title {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.c-account-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9375rem;
+  color: $color-text-muted;
+
+  .sq {
+    width: 10px;
+    height: 10px;
+    box-sizing: border-box;
+    border: 1.5px solid $color-navy-400;
+  }
+
+  &.is-active .sq {
+    background: $color-blue;
+    border-color: $color-blue;
+  }
+
+  &.is-on-hold,
+  &.is-pending {
+    color: $color-attn-text;
+
+    .sq {
+      background: $color-orange;
+      border-color: $color-orange;
+    }
+  }
+}
+
+.c-account-facts {
+  margin: $space-2 0 0;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: $space-2;
+    padding: 0.6rem 0;
+    border-top: 1px solid $color-divider;
+  }
+
+  dt {
+    font-weight: 400;
+    color: $color-text-muted;
+  }
+
+  dd {
+    margin: 0;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.c-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-1;
+  margin-top: $space-2;
+}
+
+.c-account-note {
+  margin: $space-2 0 0;
+  font-size: 0.9375rem;
+  color: $color-text-muted;
+}
+
+.c-account-back {
+  margin: $space-4 0 0;
+}
+
+@media (max-width: 575.98px) {
+  .c-account-actions .button,
+  .c-account-back .button {
+    flex: 1 1 100%;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+// ── Account tables (Payments, Subscription, Card) ──────────────────────────
+.woocommerce-account .woocommerce table.shop_table {
+  background: $color-card;
+  border: 1px solid $acct-line;
+  border-collapse: collapse;
+
+  th {
+    font-weight: 600;
+    color: $color-text-muted;
+    font-size: 0.875rem;
+  }
+
+  td,
+  th {
+    border-top: 1px solid $color-divider;
+  }
+}
+
+// Phones: each row a card; labels quiet and without WooCommerce's colon,
+// and none at all on a cell with no title (the Card table's actions).
+@media (max-width: 767.98px) {
+  .woocommerce-account .woocommerce table.shop_table_responsive {
+    border: 0;
+    background: none;
+
+    tr {
+      display: block;
+      margin-bottom: $space-2;
+      background: $color-card;
+      border: 1px solid $acct-line;
+    }
+
+    tr td {
+      border-top: 1px solid $color-divider;
+      padding: 0.65rem $space-2;
+      background: none !important;
+
+      &:first-child {
+        border-top: 0;
+      }
+
+      &::before {
+        content: attr(data-title);
+        font-weight: 400;
+        color: $color-text-muted;
+      }
+
+      &[data-title='']::before,
+      &:not([data-title])::before {
+        display: none;
+      }
+    }
+
+    // The action buttons: on their own line, right-aligned.
+    tr td.woocommerce-orders-table__cell-order-actions,
+    tr td.subscription-actions,
+    tr td.payment-method-actions {
+      text-align: right;
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+}
+
+// ── Account forms ──────────────────────────────────────────────────────────
+// Like the app's forms: optional fields say "(optional)", so no red asterisks
+// on the rest; help text plain, not italic.
+.woocommerce-account .woocommerce {
+  form .form-row {
+    label {
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    // WooCommerce marks required fields with <abbr> or, lately, <span>.
+    label abbr.required,
+    label span.required {
+      display: none;
+    }
+
+    .optional {
+      font-weight: 400;
+      color: $color-text-muted;
+    }
+
+    input.input-text,
+    select {
+      min-height: 48px;
+    }
+
+    em,
+    span em {
+      font-style: normal;
+      font-size: 0.875rem;
+      color: $color-text-muted;
+    }
+  }
+
+  // Display name: WooCommerce's (for reviews); nothing here uses it. It stays
+  // in the form, unseen, so saving keeps it.
+  .woocommerce-EditAccountForm .form-row:has(#account_display_name) {
+    display: none;
+  }
+
+  .woocommerce-EditAccountForm fieldset legend {
+    font-family: $font-heading;
+    font-weight: $font-weight-heading;
+    font-size: 1.5rem;
+    margin-bottom: $space-1;
+  }
+
+  // Subscriptions' "update the billing details on renewals" boxes: a plain
+  // sentence, its small print on a line of its own.
+  form .form-row label.checkbox,
+  form .form-row label:has(> input[type='checkbox']) {
+    font-weight: 400;
+    line-height: 1.45;
+  }
+
+  form .form-row:has(input[type='checkbox']) > small {
+    display: block;
+    margin-top: 4px;
+    color: $color-text-muted;
   }
 }
 
