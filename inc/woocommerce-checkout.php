@@ -91,6 +91,26 @@ function framework_checkout_free_payments(): ?int {
 }
 
 /**
+ * The free-months code in the cart, or null, when it takes nothing off today
+ * (the first month is the trial). WooCommerce doesn't show such a coupon as
+ * one to remove, so the checkout does. With money off today it shows its own.
+ */
+function framework_checkout_free_code(): ?string {
+    if ( ! WC()->cart || framework_checkout_free_payments() === null || (float) WC()->cart->get_discount_total() > 0 ) {
+        return null;
+    }
+
+    foreach ( WC()->cart->get_applied_coupons() as $code ) {
+        $coupon = new WC_Coupon( $code );
+        if ( $coupon->get_discount_type() === 'recurring_percent' && (float) $coupon->get_amount() >= 100 ) {
+            return strtoupper( $code );
+        }
+    }
+
+    return null;
+}
+
+/**
  * The checkout's words for what's in the cart: page title, the line under
  * it, the button, the terms line, and the plan line's "first month free".
  * Worked out again whenever the cart changes (a code applied or removed),
@@ -106,6 +126,7 @@ function framework_checkout_texts(): ?array {
 
     if ( $plan['forever'] ) {
         return [
+            'code'   => framework_checkout_free_code(),
             'title'  => __( 'Start Framework free', 'framework' ),
             /* translators: %s: plan */
             'lead'   => sprintf( __( '%s · free for good', 'framework' ), $plan['name'] ),
@@ -140,6 +161,7 @@ function framework_checkout_texts(): ?array {
             // Subscriptions' "From <next payment> $0.00/month" row reads as the
             // price while a free-months code covers that payment; the lead says it.
             'free_code' => (int) ( framework_checkout_free_payments() ?? 0 ) > 0,
+            'code'      => framework_checkout_free_code(),
             'title'  => $title,
             'lead'   => $from
                 ? sprintf(
@@ -241,7 +263,12 @@ add_filter( 'render_block_woocommerce/checkout', function ( string $content ): s
         return $content;
     }
 
-    return '<p class="c-checkout-lead">' . esc_html( $texts['lead'] ) . '</p>' . framework_checkout_account_notice() . $content;
+    $code = $texts['code'] ?? null;
+
+    return '<p class="c-checkout-lead">' . esc_html( $texts['lead'] ) . '</p>'
+        . '<p class="c-checkout-code"' . ( $code ? '' : ' hidden' ) . '>Code <strong class="c-checkout-code__name">' . esc_html( (string) $code ) . '</strong> applied. '
+        . '<button type="button" class="c-checkout-code__remove">Remove</button></p>'
+        . framework_checkout_account_notice() . $content;
 } );
 
 /**
@@ -366,6 +393,8 @@ add_action( 'wp_enqueue_scripts', function (): void {
 
         document.body.classList.toggle('c-free-code', !!t.free_code);
 
+        codeLines(t.code);
+
         var title = document.querySelector('.c-content__title');
         if (title) { title.textContent = t.title; }
         var lead = document.querySelector('.c-checkout-lead');
@@ -395,7 +424,45 @@ add_action( 'wp_enqueue_scripts', function (): void {
         var button = document.querySelector('.wc-block-components-checkout-place-order-button__text');
         if (button && t.button) { button.textContent = t.button; }
     }
-    if (window.wp && wp.data && wp.data.subscribe) { wp.data.subscribe(follow); }
+    // The code line sits under the lead and again under the coupon link, where
+    // the code was typed. The second is added to the block, so it's put back
+    // whenever the block redraws without it.
+    var currentCode = null;
+    function codeLines(code) {
+        currentCode = code || null;
+        var form = document.querySelector('.wp-block-woocommerce-checkout-order-summary-coupon-form-block');
+        if (form && !form.querySelector('.c-checkout-code')) {
+            var top = document.querySelector('.c-checkout-code');
+            if (top) {
+                var copy = top.cloneNode(true);
+                copy.classList.add('c-checkout-code--summary');
+                form.appendChild(copy);
+            }
+        }
+        document.querySelectorAll('.c-checkout-code').forEach(function (line) {
+            line.hidden = !currentCode;
+            line.setAttribute('data-code', currentCode || '');
+            var name = line.querySelector('.c-checkout-code__name');
+            if (name) { name.textContent = currentCode || ''; }
+        });
+    }
+    if (window.wp && wp.data && wp.data.subscribe) {
+        wp.data.subscribe(follow);
+        wp.data.subscribe(function () { if (currentCode !== null) { codeLines(currentCode); } });
+    }
+
+    // The code's first month is the trial, so WooCommerce shows no coupon to
+    // take off (it saves nothing today). The line under the lead does it instead.
+    document.addEventListener('click', function (e) {
+        var btn = e.target.closest && e.target.closest('.c-checkout-code__remove');
+        if (!btn) { return; }
+        var line = btn.closest('.c-checkout-code');
+        var code = line && (line.getAttribute('data-code') || (line.querySelector('.c-checkout-code__name') || {}).textContent);
+        var cart = window.wp && wp.data && wp.data.dispatch('wc/store/cart');
+        if (!code || !cart || !cart.removeCoupon) { return; }
+        btn.disabled = true;
+        Promise.resolve(cart.removeCoupon(code.toLowerCase())).finally(function () { btn.disabled = false; });
+    });
 })();
 JS
     );

@@ -1385,6 +1385,41 @@ html.is-nav-open {
   color: #3b4f6e;
 }
 
+.c-checkout-code {
+  margin: -1.25rem 0 1.75rem;
+  font-size: 14px;
+  color: #3b4f6e;
+}
+.c-checkout-code[hidden] {
+  display: none;
+}
+.c-checkout-code strong {
+  font-weight: 600;
+  color: #18202b;
+}
+
+.c-checkout-code.c-checkout-code--summary {
+  margin: 8px 0 0;
+}
+
+.c-checkout-code__remove {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: #18202b;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.c-checkout-code__remove:hover {
+  color: #1f5fd1;
+}
+.c-checkout-code__remove:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .wp-block-woocommerce-checkout {
   font-family: "Barlow", system-ui, sans-serif;
   color: #18202b;

@@ -246,6 +246,46 @@ $co-slate: $color-navy-400;
   color: $color-navy-700;
 }
 
+// The applied free-months code and a way to take it off: it gets no coupon chip of its own.
+.c-checkout-code {
+  margin: -1.25rem 0 1.75rem;
+  font-size: 14px;
+  color: $color-navy-700;
+
+  &[hidden] {
+    display: none;
+  }
+
+  strong {
+    font-weight: 600;
+    color: $color-ink;
+  }
+}
+
+.c-checkout-code.c-checkout-code--summary {
+  margin: 8px 0 0;
+}
+
+.c-checkout-code__remove {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: $color-ink;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-blue;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
 .wp-block-woocommerce-checkout {
   font-family: $font-body;
   color: $color-ink;
