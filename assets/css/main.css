@@ -699,18 +699,18 @@ html.is-nav-open {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: linear-gradient(rgba(22, 42, 72, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(22, 42, 72, 0.05) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(22, 42, 72, 0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(22, 42, 72, 0.09) 1px, transparent 1px);
   background-size: 24px 24px;
   background-position: center top;
-  -webkit-mask-image: linear-gradient(#000 45%, transparent), linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.3) 42%, #000 58%);
+  -webkit-mask-image: linear-gradient(#000 60%, transparent), linear-gradient(90deg, rgba(0, 0, 0, 0.17) 0%, rgba(0, 0, 0, 0.17) 42%, #000 56%);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(#000 45%, transparent), linear-gradient(90deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.3) 42%, #000 58%);
+  mask-image: linear-gradient(#000 60%, transparent), linear-gradient(90deg, rgba(0, 0, 0, 0.17) 0%, rgba(0, 0, 0, 0.17) 42%, #000 56%);
   mask-composite: intersect;
 }
 @media (max-width: 991.98px) {
   .c-hero::before {
-    -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.3) 45%, rgba(0, 0, 0, 0.7) 60%, transparent 85%);
-    mask-image: linear-gradient(rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.3) 45%, rgba(0, 0, 0, 0.7) 60%, transparent 85%);
+    -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0.17) 0%, rgba(0, 0, 0, 0.17) 45%, #000 60%, rgba(0, 0, 0, 0.6) 80%, transparent 95%);
+    mask-image: linear-gradient(rgba(0, 0, 0, 0.17) 0%, rgba(0, 0, 0, 0.17) 45%, #000 60%, rgba(0, 0, 0, 0.6) 80%, transparent 95%);
   }
 }
 
