@@ -32,6 +32,22 @@ function framework_checkout_plan(): ?array {
         $trial_length = (int) WC_Subscriptions_Product::get_trial_length( $product );
         $trial_period = (string) WC_Subscriptions_Product::get_trial_period( $product );
         $first        = WC_Subscriptions_Product::get_first_renewal_payment_date( $product, '', 'site' );
+        $period       = (string) WC_Subscriptions_Product::get_period( $product );
+        $interval     = max( 1, (int) WC_Subscriptions_Product::get_interval( $product ) );
+        $trial_months = $trial_length > 0 && $trial_period === 'month' ? $trial_length : 0;
+
+        // A free-months code (100% off a number of payments, or every one).
+        // With a trial, checkout charges nothing, so all its payments are
+        // renewals after the trial; without one, today's payment is the first.
+        $free_payments = framework_checkout_free_payments();
+        $forever       = $free_payments === 0;
+        $paid_from     = $first ? strtotime( $first ) : null;
+        $free_months   = $trial_months;
+        if ( $free_payments > 0 && $period !== '' ) {
+            $base      = $trial_length > 0 && $paid_from ? $paid_from : time();
+            $paid_from = strtotime( '+' . ( $free_payments * $interval ) . ' ' . $period, $base );
+            $free_months += $period === 'month' ? $free_payments * $interval : 0;
+        }
 
         return [
             'name'         => $product->get_name() . ' plan',
@@ -41,10 +57,136 @@ function framework_checkout_plan(): ?array {
             'recurring'    => framework_plain_price( (float) WC_Subscriptions_Product::get_price( $product ) )
                 . framework_period_suffix( (int) WC_Subscriptions_Product::get_interval( $product ), (string) WC_Subscriptions_Product::get_period( $product ) ),
             'first_charge' => $first ? strtotime( $first ) : null,
+            // When the first full-price charge happens, counting a free-months code.
+            'paid_from'    => $forever ? null : $paid_from,
+            'free_months'  => $free_months,
+            'forever'      => $forever,
         ];
     }
 
     return null;
+}
+
+/**
+ * How many payments a free-months code in the cart covers: null with no
+ * such code, 0 when it covers every payment (lifetime), else the count. A
+ * free-months code is a 100% recurring discount (see tools/coupon-*.php
+ * and tools/pricing-2026-11.php).
+ */
+function framework_checkout_free_payments(): ?int {
+    if ( ! WC()->cart ) {
+        return null;
+    }
+
+    foreach ( WC()->cart->get_applied_coupons() as $code ) {
+        $coupon = new WC_Coupon( $code );
+        if ( $coupon->get_discount_type() !== 'recurring_percent' || (float) $coupon->get_amount() < 100 ) {
+            continue;
+        }
+
+        return (int) $coupon->get_meta( '_wcs_number_payments' ); // '' (every payment) reads as 0
+    }
+
+    return null;
+}
+
+/**
+ * The checkout's words for what's in the cart: page title, the line under
+ * it, the button, the terms line, and the plan line's "first month free".
+ * Worked out again whenever the cart changes (a code applied or removed),
+ * through the Store API, so the page never has to reload.
+ *
+ * @return array{title:string, lead:string, button:string, terms:string, item:string}|null
+ */
+function framework_checkout_texts(): ?array {
+    $plan = framework_checkout_plan();
+    if ( ! $plan ) {
+        return null;
+    }
+
+    if ( $plan['forever'] ) {
+        return [
+            'title'  => __( 'Start Framework free', 'framework' ),
+            /* translators: %s: plan */
+            'lead'   => sprintf( __( '%s · free for good', 'framework' ), $plan['name'] ),
+            'button' => __( 'Start free', 'framework' ),
+            'terms'  => 'By continuing you agree to the %1$s and %2$s.',
+            'item'   => __( 'free for good', 'framework' ),
+        ];
+    }
+
+    $months = (int) $plan['free_months'];
+    if ( $months > 0 || $plan['trial'] ) {
+        [ $title, $button ] = match ( true ) {
+            $months === 12 => [ __( 'Start your free year', 'framework' ), __( 'Start free year', 'framework' ) ],
+            $months > 1    => [
+                /* translators: %d: number of months */
+                sprintf( __( 'Start your %d free months', 'framework' ), $months ),
+                /* translators: %d: number of months */
+                sprintf( __( 'Start %d free months', 'framework' ), $months ),
+            ],
+            default        => [ __( 'Start your free month', 'framework' ), __( 'Start free month', 'framework' ) ],
+        };
+        $from = $plan['paid_from'];
+        $item = match ( true ) {
+            $months === 12 => __( 'first year free', 'framework' ),
+            /* translators: %d: number of months */
+            $months > 1    => sprintf( __( 'first %d months free', 'framework' ), $months ),
+            $months === 1  => __( 'first month free', 'framework' ),
+            default        => $plan['trial_text'],
+        };
+
+        return [
+            'title'  => $title,
+            'lead'   => $from
+                ? sprintf(
+                    /* translators: 1: plan, 2: today's total, 3: recurring price, 4: date */
+                    __( '%1$s · %2$s today, then %3$s from %4$s', 'framework' ),
+                    $plan['name'], $plan['today'], $plan['recurring'], wp_date( 'M j, Y', $from )
+                )
+                : sprintf( __( '%1$s · %2$s today', 'framework' ), $plan['name'], $plan['today'] ),
+            'button' => $button,
+            'terms'  => $from
+                ? sprintf( "Cancel any time before %s and you won't be charged. By continuing you agree to the %%1\$s and %%2\$s.", wp_date( 'M j', $from ) )
+                : 'By continuing you agree to the %1$s and %2$s.',
+            'item'   => $item,
+        ];
+    }
+
+    return [
+        'title'  => __( 'Start your subscription', 'framework' ),
+        'lead'   => sprintf( __( '%1$s · %2$s, starting today', 'framework' ), $plan['name'], $plan['recurring'] ),
+        'button' => __( 'Start subscription', 'framework' ),
+        'terms'  => 'By continuing you agree to the %1$s and %2$s.',
+        'item'   => '',
+    ];
+}
+
+// The same words with the cart, so a code applied at checkout changes them in place.
+// WooCommerce's blocks are loaded before the theme, so this usually runs at once.
+function framework_register_checkout_texts(): void {
+    if ( ! function_exists( 'woocommerce_store_api_register_endpoint_data' ) ) {
+        return;
+    }
+
+    woocommerce_store_api_register_endpoint_data( [
+        'endpoint'        => \Automattic\WooCommerce\StoreApi\Schemas\V1\CartSchema::IDENTIFIER,
+        'namespace'       => 'framework',
+        'data_callback'   => fn () => framework_checkout_texts() ?? [],
+        'schema_callback' => fn () => [
+            'title'  => [ 'type' => 'string', 'readonly' => true ],
+            'lead'   => [ 'type' => 'string', 'readonly' => true ],
+            'button' => [ 'type' => 'string', 'readonly' => true ],
+            'terms'  => [ 'type' => 'string', 'readonly' => true ],
+            'item'   => [ 'type' => 'string', 'readonly' => true ],
+        ],
+        'schema_type'     => ARRAY_A,
+    ] );
+}
+if ( did_action( 'woocommerce_blocks_loaded' ) ) {
+    framework_register_checkout_texts();
+} else {
+    add_action( 'woocommerce_blocks_loaded', 'framework_register_checkout_texts' );
 }
 
 /** "$99.99" — wc_price without its markup. */
@@ -82,8 +224,8 @@ add_filter( 'framework_page_title', function ( string $title ): string {
         return ''; // The template has its own "You're all set".
     }
 
-    if ( framework_is_checkout_form() && ( $plan = framework_checkout_plan() ) ) {
-        return $plan['trial'] ? __( 'Start your free month', 'framework' ) : __( 'Start your subscription', 'framework' );
+    if ( framework_is_checkout_form() && ( $texts = framework_checkout_texts() ) ) {
+        return $texts['title'];
     }
 
     return $title;
@@ -91,22 +233,12 @@ add_filter( 'framework_page_title', function ( string $title ): string {
 
 // The line under the title: says up front that nothing is charged today.
 add_filter( 'render_block_woocommerce/checkout', function ( string $content ): string {
-    $plan = framework_checkout_plan();
-    if ( ! $plan ) {
+    $texts = framework_checkout_texts();
+    if ( ! $texts ) {
         return $content;
     }
 
-    if ( $plan['trial'] && $plan['first_charge'] ) {
-        $line = sprintf(
-            /* translators: 1: plan, 2: today's total, 3: recurring price, 4: date */
-            __( '%1$s · %2$s today, then %3$s from %4$s', 'framework' ),
-            $plan['name'], $plan['today'], $plan['recurring'], wp_date( 'M j, Y', $plan['first_charge'] )
-        );
-    } else {
-        $line = sprintf( __( '%1$s · %2$s, starting today', 'framework' ), $plan['name'], $plan['recurring'] );
-    }
-
-    return '<p class="c-checkout-lead">' . esc_html( $line ) . '</p>' . framework_checkout_account_notice() . $content;
+    return '<p class="c-checkout-lead">' . esc_html( $texts['lead'] ) . '</p>' . framework_checkout_account_notice() . $content;
 } );
 
 /**
@@ -145,7 +277,7 @@ add_action( 'wp_enqueue_scripts', function (): void {
         return;
     }
 
-    $plan = framework_checkout_plan();
+    $texts = framework_checkout_texts();
 
     $woocommerce = [
         'Contact information' => 'Contact',
@@ -163,13 +295,8 @@ add_action( 'wp_enqueue_scripts', function (): void {
         'Daily recurring total'   => '/day',
     ];
 
-    if ( $plan && $plan['trial'] ) {
-        if ( $plan['first_charge'] ) {
-            $woocommerce['By proceeding with your purchase you agree to our %1$s and %2$s'] = sprintf(
-                "Cancel any time before %s and you won't be charged. By continuing you agree to the %%1\$s and %%2\$s.",
-                wp_date( 'M j', $plan['first_charge'] )
-            );
-        }
+    if ( $texts ) {
+        $woocommerce['By proceeding with your purchase you agree to our %1$s and %2$s'] = $texts['terms'];
     }
 
     $data = static function ( array $strings, string $domain ): array {
@@ -203,13 +330,67 @@ add_action( 'wp_enqueue_scripts', function (): void {
         itemName: function (name, extensions, args) {
             var s = extensions && extensions.subscriptions;
             if (!args || args.context !== 'summary' || !s || !s.billing_period) { return name; }
-            var trial = '';
-            if (s.trial_length > 0 && s.trial_period) {
+            var trial = '', t = words();
+            if (t) {
+                trial = t.item;
+            } else if (s.trial_length > 0 && s.trial_period) {
                 trial = s.trial_length === 1 ? 'first ' + s.trial_period + ' free' : 'first ' + s.trial_length + ' ' + s.trial_period + 's free';
             }
             return name + ' plan' + (trial ? ' · ' + trial : '');
+        },
+        // Subscriptions' own filter returns a fixed setting, so that's kept current too (below).
+        placeOrderButtonLabel: function (label) {
+            var t = words();
+            return t && t.button ? t.button : label;
         }
     });
+
+    // A code applied or removed at checkout: the title, the line under it,
+    // the button and the terms follow (framework_checkout_texts()).
+    var TERMS = 'By proceeding with your purchase you agree to our %1$s and %2$s';
+    var last = null;
+    function words() {
+        var store = window.wp && wp.data && wp.data.select('wc/store/cart');
+        var cart = store && store.getCartData();
+        var t = cart && cart.extensions && cart.extensions.framework;
+        return t && t.title ? t : null;
+    }
+    function follow() {
+        var t = words();
+        var key = t ? JSON.stringify(t) : null;
+        if (!t || key === last) { return; }
+        last = key;
+
+        var title = document.querySelector('.c-content__title');
+        if (title) { title.textContent = t.title; }
+        var lead = document.querySelector('.c-checkout-lead');
+        if (lead) { lead.textContent = t.lead; }
+
+        var settings = window.wcSettings && wcSettings.subscriptions_data;
+        if (settings) {
+            settings.place_order_override = t.button;
+        }
+
+        if (window.wp && wp.i18n) {
+            var data = {};
+            data[TERMS] = [t.terms];
+            wp.i18n.setLocaleData(data, 'woocommerce');
+
+            // The block only re-reads it when it next redraws, so the words on
+            // screen change now too: just the "Cancel any time before…" opening,
+            // leaving the agreement and its links as they are.
+            var label = document.querySelector('.wc-block-checkout__terms .wc-block-components-checkbox__label')
+                || document.querySelector('.wc-block-checkout__terms');
+            var first = label && label.firstChild;
+            if (first && first.nodeType === 3) {
+                var opening = t.terms.split('By continuing')[0];
+                first.data = opening + first.data.replace(/^Cancel any time before .*? charged\. /, '');
+            }
+        }
+        var button = document.querySelector('.wc-block-components-checkout-place-order-button__text');
+        if (button && t.button) { button.textContent = t.button; }
+    }
+    if (window.wp && wp.data && wp.data.subscribe) { wp.data.subscribe(follow); }
 })();
 JS
     );
@@ -218,9 +399,9 @@ JS
 // The button. Subscriptions sets it for subscription carts (block checkout
 // reads it from there), so it's changed through Subscriptions' own filter.
 add_filter( 'wcs_place_subscription_order_text', function ( $text ) {
-    $plan = framework_checkout_plan();
+    $texts = framework_checkout_texts();
 
-    return $plan && $plan['trial'] ? __( 'Start free month', 'framework' ) : $text;
+    return $texts ? $texts['button'] : $text;
 } );
 
 // ── Stripe card fields ─────────────────────────────────────────────────────
