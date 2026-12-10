@@ -27,6 +27,31 @@ html {
   scroll-padding-top: $header-height + 16px; // in-page anchors land below the sticky header
 }
 
+// The footer sits at the foot of the window on a short page (404, a short
+// legal page) instead of stopping partway up with white below it.
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#main {
+  flex: 1 0 auto;
+}
+
+// 404: the hero fills the space between header and footer, content centred.
+.error404 #main {
+  display: flex;
+  flex-direction: column;
+}
+
+.c-notfound {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+}
+
 // Thinner Mac smoothing only for light text on dark bands, where the default
 // rendering blooms; dark body text on light keeps its full weight. Headings,
 // eyebrows and buttons set their own thin smoothing alongside the condensed font.

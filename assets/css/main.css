@@ -22,6 +22,28 @@ html {
   scroll-padding-top: 88px;
 }
 
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+#main {
+  flex: 1 0 auto;
+}
+
+.error404 #main {
+  display: flex;
+  flex-direction: column;
+}
+
+.c-notfound {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+}
+
 .c-cta,
 .c-footer {
   -webkit-font-smoothing: antialiased;
