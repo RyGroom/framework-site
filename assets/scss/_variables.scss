@@ -13,7 +13,8 @@ $color-navy-400: #4a5565; // the app's slate text: small print (4.5:1 on white a
 $color-blue: #1f5fd1; // the app's action blue: primary buttons, ticks, focus
 $color-blue-600: #174ca8; // hover / pressed
 $color-blue-100: #e8f0fc; // a light blue tint (hover rows)
-$color-orange: #d97706; // the app's amber: the logo corner, triangles, highlight marks (never small text)
+$color-logo-orange: #fda206; // the logo's orange: brand marks only (corner triangles, label squares, underlines)
+$color-orange: #d97706; // amber: attention (form errors, store errors); brand marks use $color-logo-orange
 $color-orange-600: #b45309; // the darker amber: marks that must hold on white
 $color-orange-100: #fff1e2;
 $color-attn-text: #8a3d07; // amber for words (errors and warnings): the app has no red

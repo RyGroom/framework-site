@@ -173,7 +173,7 @@ $lp_jsonld = [
 @font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(<?php echo esc_url( $lp_font . 'barlow-600-latin.woff2' ); ?>) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(<?php echo esc_url( $lp_font . 'barlow-condensed-700-latin.woff2' ); ?>) format("woff2")}
 /* The app's blueprint brand (Dec 2026): ink text, navy panels, blue actions, amber only for the logo corner and small marks. */
-:root{--ink:#18202b;--navy:#163a78;--mid:#3b4f6e;--slate:#4a5565;--blue:#1f5fd1;--blue-hover:#174ca8;--amber:#d97706;--cream:#f4f6f9;--surface:#e3e8ef;--card:#ffffff;--frame:#0a1c33;--on-navy:#ffffff;--on-navy-2:#c3cdda;--line:rgba(22,42,72,.18);--line-soft:rgba(22,42,72,.14);--grid:rgba(22,42,72,.07);--cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--pad:24px}
+:root{--ink:#18202b;--navy:#163a78;--mid:#3b4f6e;--slate:#4a5565;--blue:#1f5fd1;--blue-hover:#174ca8;--amber:#fda206;--cream:#f4f6f9;--surface:#e3e8ef;--card:#ffffff;--frame:#0a1c33;--on-navy:#ffffff;--on-navy-2:#c3cdda;--line:rgba(22,42,72,.18);--line-soft:rgba(22,42,72,.14);--grid:rgba(22,42,72,.07);--cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--pad:24px}
 *,*::before,*::after{box-sizing:border-box}
 html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

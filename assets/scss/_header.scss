@@ -37,7 +37,7 @@
   .current-menu-ancestor > .nav-link,
   .current-menu-parent > .nav-link {
     text-decoration: underline;
-    text-decoration-color: $color-orange;
+    text-decoration-color: $color-logo-orange;
     text-decoration-thickness: 2px;
   }
 
@@ -120,7 +120,7 @@
 
     .c-nav-panel__title {
       text-decoration: underline;
-      text-decoration-color: $color-orange;
+      text-decoration-color: $color-logo-orange;
       text-decoration-thickness: 2px;
     }
   }
