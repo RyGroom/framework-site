@@ -203,7 +203,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .lp-header .lp-cta{min-height:44px;padding:0 18px;font-size:15px}
 .lp-short{display:none}
 
-.lp-hero{overflow:hidden;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px;background-position:center top}
+/* Graph paper on its own layer so it can fade: a trace behind the text, full around the pictures. */
+/* Stacked (under 920px): text on top, pictures below. */
+.lp-hero{position:relative;isolation:isolate;overflow:hidden}
+.lp-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px;background-position:center top;-webkit-mask-image:linear-gradient(rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 62%,#000 74%);mask-image:linear-gradient(rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 62%,#000 74%)}
 .lp-hero .lp-wrap{display:grid;gap:40px;align-items:center;padding-top:48px}
 .lp-hero__text{padding-bottom:48px}
 .lp-eyebrow{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;color:var(--on-navy-2)}
@@ -321,6 +324,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
 @media (min-width:920px){
   .lp-hero .lp-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lp-hero::before{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 46%,#000 54%);mask-image:linear-gradient(90deg,rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 46%,#000 54%)}
 }
 @media (min-width:900px){
   .lp-row{grid-template-columns:repeat(2,minmax(0,1fr))}
