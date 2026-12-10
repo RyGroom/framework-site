@@ -173,9 +173,28 @@ add_action( 'wp_loaded', 'framework_forget_stale_checkout_details', 15 );
 
 // No second free month: a returning company is charged at checkout. This also
 // keeps "Free trial" off renewal and resubscribe carts, which are always theirs.
+// Except with a free-months code: its months count the first month (the trial)
+// for everyone, so "3 months free" is 3 months whether or not they've had one.
 add_filter( 'woocommerce_subscriptions_product_trial_length', function ( $length ) {
-    return framework_store_is_returning() ? 0 : $length;
+    if ( ! framework_store_is_returning() ) {
+        return $length;
+    }
+
+    return framework_cart_has_free_months_code() ? $length : 0;
 } );
+
+/** A new-subscription cart with a code for some free months (not a lifetime one). */
+function framework_cart_has_free_months_code(): bool {
+    if ( ! function_exists( 'WC' ) || ! WC()->cart || ! function_exists( 'framework_checkout_free_payments' ) ) {
+        return false;
+    }
+    if ( ( function_exists( 'wcs_cart_contains_renewal' ) && wcs_cart_contains_renewal() )
+        || ( function_exists( 'wcs_cart_contains_resubscribe' ) && wcs_cart_contains_resubscribe() ) ) {
+        return false;
+    }
+
+    return (int) ( framework_checkout_free_payments() ?? 0 ) > 0;
+}
 
 /** Save the reference once. An existing one stays, so it can't be swapped later. */
 function framework_save_ref_on_subscription( $subscription ): void {
