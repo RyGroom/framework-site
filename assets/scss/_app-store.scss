@@ -66,12 +66,20 @@
   margin-top: $space-3;
 }
 
-// Overview: beside "Open Framework".
+// Beside a page's main button the badge takes the button's height, so the
+// pair reads as one row (Apple's minimum is 40px; larger is fine). On phones
+// the button goes full width and the badge sits centered under it.
+
+// Account Overview: beside "Open Framework" (44px).
 .c-account-back {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
+
+  .c-appstore.is-badge img {
+    height: 44px;
+  }
 
   .c-appstore:not(.is-badge) {
     min-height: 0;
@@ -79,25 +87,36 @@
   }
 }
 
-@media (max-width: 575.98px) {
-  .c-account-back .c-appstore:not(.is-badge) {
-    flex: 1 1 100%;
-    min-height: 44px;
-  }
-}
-
-// Page after checkout: a quiet line under the main button.
-.c-order__app {
+// Page after checkout: beside "Continue to Framework" (51px).
+.c-order__continue {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 16px;
-  margin: -8px 0 28px;
+  gap: 12px;
+
+  .c-appstore.is-badge img {
+    height: 51px;
+  }
+
+  .c-appstore:not(.is-badge) {
+    align-self: stretch;
+  }
 }
 
-// .c-order p sets a bottom margin; this line sits beside its button.
-.c-order p.c-order__app-text {
-  margin: 0;
-  font-size: 15px;
-  color: $color-navy-700;
+@media (max-width: 575.98px) {
+  .c-account-back,
+  .c-order__continue {
+    justify-content: center;
+  }
+
+  .c-order__continue .btn.c-order__btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+
+  .c-account-back .c-appstore:not(.is-badge),
+  .c-order__continue .c-appstore:not(.is-badge) {
+    flex: 1 1 100%;
+    min-height: 44px;
+  }
 }

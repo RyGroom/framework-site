@@ -2242,31 +2242,42 @@ html.is-nav-open {
   align-items: center;
   gap: 12px;
 }
+.c-account-back .c-appstore.is-badge img {
+  height: 44px;
+}
 .c-account-back .c-appstore:not(.is-badge) {
   min-height: 0;
   align-self: stretch;
 }
 
+.c-order__continue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.c-order__continue .c-appstore.is-badge img {
+  height: 51px;
+}
+.c-order__continue .c-appstore:not(.is-badge) {
+  align-self: stretch;
+}
+
 @media (max-width: 575.98px) {
-  .c-account-back .c-appstore:not(.is-badge) {
+  .c-account-back,
+  .c-order__continue {
+    justify-content: center;
+  }
+  .c-order__continue .btn.c-order__btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+  .c-account-back .c-appstore:not(.is-badge),
+  .c-order__continue .c-appstore:not(.is-badge) {
     flex: 1 1 100%;
     min-height: 44px;
   }
 }
-.c-order__app {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 16px;
-  margin: -8px 0 28px;
-}
-
-.c-order p.c-order__app-text {
-  margin: 0;
-  font-size: 15px;
-  color: #3b4f6e;
-}
-
 .has-motion :is(.c-hero .row > *, .c-section__head, .c-pricing__intro, .c-pricing__note, .c-split .row > *, .c-feature-grid .row > *, .c-feature-list .row > *, .c-pricing .row > *, .c-steps ol > li, .c-faq .col-lg-8 > *, .c-text .c-content__inner, .c-cta .container > *) {
   opacity: 0;
   transform: translateY(12px);
