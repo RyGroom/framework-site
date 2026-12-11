@@ -99,6 +99,7 @@ $first_name   = trim( (string) wp_get_current_user()->first_name );
     <p class="c-account-back">
         <a class="button alt" href="<?php echo esc_url( framework_app_url() ); ?>"><?php esc_html_e( 'Open Framework', 'framework' ); ?></a>
         <?php echo framework_app_store_link(); // phpcs:ignore WordPress.Security.EscapeOutput -- built escaped ?>
+        <?php echo framework_app_store_qr(); // phpcs:ignore WordPress.Security.EscapeOutput -- built escaped ?>
     </p>
 </div>
 <?php

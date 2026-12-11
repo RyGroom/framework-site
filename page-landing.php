@@ -103,7 +103,7 @@ $lp_points = [
         [ 'Works offline.', 'Clock in, finish jobs and take photos with no signal. It syncs when they’re back in range.' ],
         [ 'GPS clock in and out,', 'with timesheets ready for payroll' ],
         [ 'Before and after photos', 'saved to each job' ],
-        [ 'Runs in the phone’s browser.', 'Add it to the home screen, nothing to install.' ],
+        [ 'On iPhone and Android.', 'The iPhone app is on the App Store, and it runs in any phone’s browser too.' ],
     ],
     [
         [ 'Estimates that become jobs', 'with one click' ],
@@ -115,7 +115,7 @@ $lp_points = [
 $lp_faqs = [
     [ 'How does the free month work?', 'You pay $0 today. Your first charge is 30 days after you sign up, at your plan’s price. Cancel any time before then and you won’t be charged.' ],
     [ 'Does the crew app work without signal?', 'Yes. Crews can clock in, finish jobs and take photos with no signal. Everything is saved on the phone and syncs when they’re back in range.' ],
-    [ 'Do my crews need to download an app?', 'No. Framework runs in your phone’s browser on iPhone and Android, and can be added to your home screen like an app. App Store and Google Play versions are on the way.' ],
+    [ 'Do my crews need to download an app?', 'Only if they want to. On iPhone, they can get the Framework app from the App Store. On any phone, Framework also runs in the browser and can be added to the home screen like an app. A Google Play version is on the way.' ],
     [ 'What if I add more people later?', 'On the Crew plan, extra logins are $15 a month each. Add or remove them any time and your next bill adjusts.' ],
     [ 'Can I cancel anytime?', 'Yes. There’s no contract. Cancel from Settings and you keep access until the end of the period you’ve paid for.' ],
 ];

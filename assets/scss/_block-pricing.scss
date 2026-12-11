@@ -108,3 +108,16 @@
   font-size: $font-size-sm;
   color: $color-navy-700;
 }
+
+// One quiet line under the plans: where Framework runs. No badge here:
+// a visitor needs an account before the app is any use.
+.c-pricing__platforms {
+  max-width: 640px;
+  margin: $space-3 auto 0;
+  font-size: $font-size-sm;
+  color: $color-navy-700;
+}
+
+.c-pricing__note + .c-pricing__platforms {
+  margin-top: $space-1;
+}

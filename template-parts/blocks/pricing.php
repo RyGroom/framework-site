@@ -61,5 +61,6 @@ $picked = isset( $_GET['plan'] ) && in_array( $_GET['plan'], [ 'individual', 'cr
         <?php endif; ?>
 
         <?php if ( $note ) : ?><p class="c-pricing__note text-center mx-auto"><?php echo esc_html( $note ); ?></p><?php endif; ?>
+        <p class="c-pricing__platforms text-center mx-auto"><?php esc_html_e( 'Works in any web browser, with an iPhone app on the App Store.', 'framework' ); ?></p>
     </div>
 </section>

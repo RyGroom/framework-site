@@ -8,7 +8,7 @@
 // ==========================================================================
 @use 'variables' as *;
 
-$reveal-targets: '.c-hero .row > *, .c-section__head, .c-pricing__intro, .c-pricing__note, .c-split .row > *, .c-feature-grid .row > *, .c-feature-list .row > *, .c-pricing .row > *, .c-steps ol > li, .c-faq .col-lg-8 > *, .c-text .c-content__inner, .c-cta .container > *';
+$reveal-targets: '.c-hero .row > *, .c-section__head, .c-pricing__intro, .c-pricing__note, .c-pricing__platforms, .c-split .row > *, .c-feature-grid .row > *, .c-feature-list .row > *, .c-pricing .row > *, .c-steps ol > li, .c-faq .col-lg-8 > *, .c-text .c-content__inner, .c-cta .container > *';
 
 .has-motion :is(#{$reveal-targets}) {
   opacity: 0;

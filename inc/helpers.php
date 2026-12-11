@@ -87,3 +87,32 @@ function framework_button( $link, string $classes = 'btn btn-primary' ): void {
         esc_html( $link['title'] )
     );
 }
+
+/**
+ * QR code to the App Store listing (assets/img/app-store-qr.svg), for
+ * computers only: someone finishing checkout on a laptop scans it with
+ * their iPhone instead of opening the App Store web page. Shown by CSS on
+ * wide screens with a mouse; hidden on phones, tablets and Android.
+ */
+function framework_app_store_qr(): string {
+    $file = get_template_directory() . '/assets/img/app-store-qr.svg';
+    if ( ! file_exists( $file ) ) {
+        return '';
+    }
+
+    return sprintf(
+        '<span class="c-appstore-qr"><img src="%s" alt="%s" width="72" height="72"><span>%s</span></span>',
+        esc_url( get_template_directory_uri() . '/assets/img/app-store-qr.svg' ),
+        esc_attr__( 'QR code for Framework on the App Store', 'framework' ),
+        esc_html__( 'Or scan it with your iPhone camera', 'framework' )
+    );
+}
+
+/**
+ * Android visitors can't use the iPhone app: mark the page before it paints
+ * so the badges and QR code stay hidden (_app-store.scss).
+ */
+add_action( 'wp_head', static function (): void {
+    echo "<script>if(/Android/i.test(navigator.userAgent)){document.documentElement.classList.add('is-android')}</script>\n";
+}, 1 );
+

@@ -23,7 +23,7 @@
 
   // Keep in step with $reveal-targets in _motion.scss.
   const REVEAL_TARGETS =
-    '.c-hero .row > *, .c-section__head, .c-pricing__intro, .c-pricing__note, .c-split .row > *, .c-feature-grid .row > *, .c-feature-list .row > *, .c-pricing .row > *, .c-steps ol > li, .c-faq .col-lg-8 > *, .c-text .c-content__inner, .c-cta .container > *';
+    '.c-hero .row > *, .c-section__head, .c-pricing__intro, .c-pricing__note, .c-pricing__platforms, .c-split .row > *, .c-feature-grid .row > *, .c-feature-list .row > *, .c-pricing .row > *, .c-steps ol > li, .c-faq .col-lg-8 > *, .c-text .c-content__inner, .c-cta .container > *';
   const STEP = 70; // ms between siblings that arrive together
   const MAX_DELAY = 280;
 

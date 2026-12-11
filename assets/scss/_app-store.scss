@@ -120,3 +120,55 @@
     min-height: 44px;
   }
 }
+
+// QR code beside the badge: computers only (a wide screen and a mouse).
+.c-appstore-qr {
+  display: none;
+}
+
+@media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+  .c-appstore-qr {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 8px;
+    padding-left: 20px;
+    border-left: 1px solid $color-divider;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: $color-navy-700;
+
+    img {
+      display: block;
+      width: 72px;
+      height: 72px;
+    }
+
+    > span {
+      max-width: 13ch;
+    }
+  }
+
+  // The order page's column is narrow: the QR gets its own row under the
+  // button and badge.
+  .c-order__continue .c-appstore-qr {
+    flex-basis: 100%;
+    margin: 4px 0 0;
+    padding: 0;
+    border: 0;
+
+    > span {
+      max-width: none;
+    }
+  }
+}
+
+// Android: the iPhone app isn't for them.
+.is-android {
+  .c-appstore,
+  .c-appstore-qr,
+  .c-footer__app {
+    display: none !important;
+  }
+}
+
