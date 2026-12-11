@@ -109,3 +109,19 @@ function framework_account_subscription(): ?WC_Subscription {
 
     return $subs[0] ?? null;
 }
+
+/**
+ * Apple's Smart App Banner ("Open / Get" bar in iPhone Safari) on the pages
+ * only customers see: My Account and the page after checkout. Not on the
+ * marketing pages, where a visitor without an account can't use the app yet.
+ */
+add_action( 'wp_head', static function (): void {
+    if ( ! function_exists( 'is_account_page' ) ) {
+        return;
+    }
+    if ( ! is_account_page() && ! is_order_received_page() ) {
+        return;
+    }
+    printf( '<meta name="apple-itunes-app" content="app-id=%s">' . "\n", esc_attr( framework_app_store_id() ) );
+}, 5 );
+

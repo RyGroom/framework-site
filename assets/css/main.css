@@ -2185,6 +2185,88 @@ html.is-nav-open {
   display: none;
 }
 
+.c-appstore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #18202b;
+  background: #ffffff;
+  color: #18202b;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  text-decoration: none;
+  vertical-align: middle;
+  transition: background-color 200ms ease-out;
+}
+.c-appstore:hover, .c-appstore:focus-visible {
+  background: #f4f6f9;
+  color: #18202b;
+  text-decoration: none;
+}
+.c-appstore svg {
+  flex: none;
+}
+.c-appstore.is-badge {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.c-appstore.is-badge img {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+.c-appstore.is-on-navy:not(.is-badge) {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: #ffffff;
+}
+.c-appstore.is-on-navy:not(.is-badge):hover, .c-appstore.is-on-navy:not(.is-badge):focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.c-footer__app {
+  margin-top: 1.5rem;
+}
+
+.c-account-back {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.c-account-back .c-appstore:not(.is-badge) {
+  min-height: 0;
+  align-self: stretch;
+}
+
+@media (max-width: 575.98px) {
+  .c-account-back .c-appstore:not(.is-badge) {
+    flex: 1 1 100%;
+    min-height: 44px;
+  }
+}
+.c-order__app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: -8px 0 28px;
+}
+
+.c-order p.c-order__app-text {
+  margin: 0;
+  font-size: 15px;
+  color: #3b4f6e;
+}
+
 .has-motion :is(.c-hero .row > *, .c-section__head, .c-pricing__intro, .c-pricing__note, .c-split .row > *, .c-feature-grid .row > *, .c-feature-list .row > *, .c-pricing .row > *, .c-steps ol > li, .c-faq .col-lg-8 > *, .c-text .c-content__inner, .c-cta .container > *) {
   opacity: 0;
   transform: translateY(12px);

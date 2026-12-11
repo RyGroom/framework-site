@@ -111,6 +111,11 @@ $framework_icon = static function ( string $name ): string {
 				<a class="btn btn-primary c-order__btn" href="<?php echo esc_url( framework_app_url( '/subscribe?from_checkout=1&order=' . $order->get_id() ) ); ?>"><?php esc_html_e( 'Continue to Framework', 'framework' ); ?></a>
 			</p>
 
+			<div class="c-order__app">
+				<p class="c-order__app-text"><?php esc_html_e( 'Out on a job? Framework is on your iPhone too.', 'framework' ); ?></p>
+				<?php echo framework_app_store_link(); // phpcs:ignore WordPress.Security.EscapeOutput -- built escaped ?>
+			</div>
+
 			<dl class="c-order__facts woocommerce-order-overview woocommerce-thankyou-order-details order_details">
 				<div><dt><?php esc_html_e( 'Order', 'framework' ); ?></dt><dd>#<?php echo esc_html( $order->get_order_number() ); ?></dd></div>
 				<div><dt><?php esc_html_e( 'Date', 'framework' ); ?></dt><dd><?php echo esc_html( wc_format_datetime( $order->get_date_created(), 'M j, Y' ) ); ?></dd></div>

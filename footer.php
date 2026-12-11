@@ -12,6 +12,7 @@ $email = function_exists( 'get_field' ) ? get_field( 'contact_email', 'option' )
                 <?php if ( $blurb ) : ?>
                     <p class="c-footer__blurb mb-0"><?php echo esc_html( $blurb ); ?></p>
                 <?php endif; ?>
+                <p class="c-footer__app mb-0"><?php echo framework_app_store_link( 'is-on-navy' ); // phpcs:ignore WordPress.Security.EscapeOutput -- built escaped ?></p>
             </div>
             <div class="col-6 col-lg-3 offset-lg-1">
                 <?php

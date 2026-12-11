@@ -1,0 +1,103 @@
+// ==========================================================================
+// iPhone app link — framework_app_store_link() in inc/helpers.php.
+// Apple's badge when assets/img/app-store-badge.svg is in the theme,
+// otherwise a plain outline button in the site's style.
+// ==========================================================================
+@use 'variables' as *;
+
+.c-appstore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid $color-ink;
+  background: $color-white;
+  color: $color-ink;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  text-decoration: none;
+  vertical-align: middle;
+  transition: background-color $transition;
+
+  &:hover,
+  &:focus-visible {
+    background: $color-cream;
+    color: $color-ink;
+    text-decoration: none;
+  }
+
+  svg {
+    flex: none;
+  }
+
+  // The official badge carries its own artwork: no box around it.
+  &.is-badge {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+
+    img {
+      display: block;
+      height: 40px;
+      width: auto;
+    }
+  }
+
+  // On the navy footer.
+  &.is-on-navy:not(.is-badge) {
+    border-color: rgba($color-dark-text, 0.4);
+    background: transparent;
+    color: $color-dark-text;
+
+    &:hover,
+    &:focus-visible {
+      background: rgba($color-dark-text, 0.08);
+      color: $color-dark-text;
+      text-decoration: none;
+    }
+  }
+}
+
+.c-footer__app {
+  margin-top: $space-3;
+}
+
+// Overview: beside "Open Framework".
+.c-account-back {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+
+  .c-appstore:not(.is-badge) {
+    min-height: 0;
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .c-account-back .c-appstore:not(.is-badge) {
+    flex: 1 1 100%;
+    min-height: 44px;
+  }
+}
+
+// Page after checkout: a quiet line under the main button.
+.c-order__app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: -8px 0 28px;
+}
+
+// .c-order p sets a bottom margin; this line sits beside its button.
+.c-order p.c-order__app-text {
+  margin: 0;
+  font-size: 15px;
+  color: $color-navy-700;
+}
