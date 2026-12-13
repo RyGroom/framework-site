@@ -93,6 +93,21 @@ function framework_app_links( string $context = '' ): string {
 }
 
 /**
+ * "Get the app" card under a page's main button (account Overview, the page
+ * after checkout): a title, a line on what it's for, both store badges, and
+ * on computers the App Store QR code on the right (_app-store.scss).
+ */
+function framework_app_card(): string {
+    return sprintf(
+        '<div class="c-app-card"><div class="c-app-card__main"><p class="c-app-card__title">%s</p><p class="c-app-card__text">%s</p>%s</div>%s</div>',
+        esc_html__( 'Get the Framework app', 'framework' ),
+        esc_html__( 'Your crews see their day, clock in and finish jobs, even with no signal.', 'framework' ),
+        framework_app_links(),
+        framework_app_store_qr()
+    );
+}
+
+/**
  * "Download on the App Store" link. Shows Apple's official badge when it is
  * in the theme (assets/img/app-store-badge.svg, black, from Apple's
  * marketing tools); until then a plain button in the site's own style.
@@ -160,7 +175,7 @@ function framework_app_store_qr(): string {
         '<span class="c-appstore-qr"><img src="%s" alt="%s" width="72" height="72"><span>%s</span></span>',
         esc_url( get_template_directory_uri() . '/assets/img/app-store-qr.svg' ),
         esc_attr__( 'QR code for Framework on the App Store', 'framework' ),
-        esc_html__( 'Or scan it with your iPhone camera', 'framework' )
+        esc_html__( 'Scan with your iPhone camera', 'framework' )
     );
 }
 
