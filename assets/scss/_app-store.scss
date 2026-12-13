@@ -1,7 +1,8 @@
 // ==========================================================================
-// iPhone app link — framework_app_store_link() in inc/helpers.php.
-// Apple's badge when assets/img/app-store-badge.svg is in the theme,
-// otherwise a plain outline button in the site's style.
+// App links — framework_app_store_link() (.is-apple) and
+// framework_play_store_link() (.is-play) in inc/helpers.php, printed together
+// by framework_app_links(). Each store's official badge when its file is in
+// the theme, otherwise a plain outline button in the site's style.
 // ==========================================================================
 @use 'variables' as *;
 
@@ -63,6 +64,10 @@
 }
 
 .c-footer__app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
   margin-top: $space-3;
 }
 
@@ -163,12 +168,15 @@
   }
 }
 
-// Android: the iPhone app isn't for them.
+// Each phone sees its own store; computers see both.
 .is-android {
-  .c-appstore,
-  .c-appstore-qr,
-  .c-footer__app {
+  .c-appstore.is-apple,
+  .c-appstore-qr {
     display: none !important;
   }
+}
+
+.is-ios .c-appstore.is-play {
+  display: none !important;
 }
 

@@ -2244,6 +2244,10 @@ html.is-nav-open {
 }
 
 .c-footer__app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
   margin-top: 1.5rem;
 }
 
@@ -2323,9 +2327,12 @@ html.is-nav-open {
     max-width: none;
   }
 }
-.is-android .c-appstore,
-.is-android .c-appstore-qr,
-.is-android .c-footer__app {
+.is-android .c-appstore.is-apple,
+.is-android .c-appstore-qr {
+  display: none !important;
+}
+
+.is-ios .c-appstore.is-play {
   display: none !important;
 }
 

@@ -109,7 +109,7 @@ $framework_icon = static function ( string $name ): string {
 
 			<p class="c-order__continue">
 				<a class="btn btn-primary c-order__btn" href="<?php echo esc_url( framework_app_url( '/subscribe?from_checkout=1&order=' . $order->get_id() ) ); ?>"><?php esc_html_e( 'Continue to Framework', 'framework' ); ?></a>
-				<?php echo framework_app_store_link(); // phpcs:ignore WordPress.Security.EscapeOutput -- built escaped ?>
+				<?php echo framework_app_links(); // phpcs:ignore WordPress.Security.EscapeOutput -- built escaped ?>
 				<?php echo framework_app_store_qr(); // phpcs:ignore WordPress.Security.EscapeOutput -- built escaped ?>
 			</p>
 
