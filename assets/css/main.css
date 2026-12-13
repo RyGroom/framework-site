@@ -2243,6 +2243,13 @@ html.is-nav-open {
   text-decoration: none;
 }
 
+.c-app-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
 .c-footer__app {
   display: flex;
   flex-wrap: wrap;
@@ -2317,12 +2324,14 @@ html.is-nav-open {
   .c-appstore-qr > span {
     max-width: 13ch;
   }
+  .c-account-back .c-appstore-qr,
   .c-order__continue .c-appstore-qr {
     flex-basis: 100%;
     margin: 4px 0 0;
     padding: 0;
     border: 0;
   }
+  .c-account-back .c-appstore-qr > span,
   .c-order__continue .c-appstore-qr > span {
     max-width: none;
   }

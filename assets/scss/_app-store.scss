@@ -63,6 +63,13 @@
   }
 }
 
+.c-app-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
 .c-footer__app {
   display: flex;
   flex-wrap: wrap;
@@ -154,8 +161,9 @@
     }
   }
 
-  // The order page's column is narrow: the QR gets its own row under the
-  // button and badge.
+  // With two store badges the row is full: the QR gets its own row under
+  // the button and badges (the order page's column is narrow too).
+  .c-account-back .c-appstore-qr,
   .c-order__continue .c-appstore-qr {
     flex-basis: 100%;
     margin: 4px 0 0;

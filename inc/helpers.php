@@ -86,9 +86,10 @@ function framework_play_store_link( string $context = '' ): string {
 
 /**
  * Both store links, App Store first: what every "get the app" spot prints.
+ * Kept together, so a narrow row wraps the pair as one rather than splitting it.
  */
 function framework_app_links( string $context = '' ): string {
-    return framework_app_store_link( $context ) . framework_play_store_link( $context );
+    return '<span class="c-app-links">' . framework_app_store_link( $context ) . framework_play_store_link( $context ) . '</span>';
 }
 
 /**
