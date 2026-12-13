@@ -100,7 +100,7 @@ $lp_points = [
         [ 'Weather alerts', 'flag outdoor jobs before rain' ],
     ],
     [
-        [ 'Works offline.', 'Clock in, finish jobs and take photos with no signal. It syncs when they’re back in range.' ],
+        [ 'Works offline.', 'Clock in, finish jobs, take photos and log expenses with no signal. It syncs when they’re back in range.' ],
         [ 'GPS clock in and out,', 'with timesheets ready for payroll' ],
         [ 'Before and after photos', 'saved to each job' ],
         [ 'On iPhone and Android.', 'Apps on the App Store and Google Play, and it runs in any phone’s browser too.' ],
@@ -114,7 +114,7 @@ $lp_points = [
 
 $lp_faqs = [
     [ 'How does the free month work?', 'You pay $0 today. Your first charge is 30 days after you sign up, at your plan’s price. Cancel any time before then and you won’t be charged.' ],
-    [ 'Does the crew app work without signal?', 'Yes. Crews can clock in, finish jobs and take photos with no signal. Everything is saved on the phone and syncs when they’re back in range.' ],
+    [ 'Does the crew app work without signal?', 'For the field work, yes. Crews can clock in, finish jobs, take photos and log expenses with no signal. It’s saved on the phone and syncs when they’re back in range. A few things, like requesting time off, need signal.' ],
     [ 'Do my crews need to download an app?', 'Only if they want to. The Framework app is on the App Store for iPhone and on Google Play for Android. On any phone, Framework also runs in the browser and can be added to the home screen like an app.' ],
     [ 'What if I add more people later?', 'On the Crew plan, extra logins are $15 a month each. Add or remove them any time and your next bill adjusts.' ],
     [ 'Can I cancel anytime?', 'Yes. There’s no contract. Cancel from Settings and you keep access until the end of the period you’ve paid for.' ],
@@ -445,7 +445,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
             <?php
             $lp_rows = [
                 [ 'Scheduling, dispatch and routes', 'Plan the week in minutes', 'Put jobs on crews and days once. Recurring visits schedule themselves, and Smart Schedule fills a crew’s open day. Each crew’s stops are put in driving order, with the drive time between them.' ],
-                [ 'Crew phone app and GPS time clock', 'A crew app that works with no signal', 'Crews see their day on their phone: the jobs, the addresses, the notes and the photos you need. Out past the last bar of signal, it keeps working.' ],
+                [ 'Crew phone app and GPS time clock', 'A crew app that works with no signal', 'Crews see their day on their phone: the jobs, the addresses, the notes and the photos you need. Out past the last bar of signal, the day’s work keeps going.' ],
                 [ 'Estimates, invoices and online payments', 'Get paid without chasing', 'Send an estimate, turn it into a job when it’s approved, and invoice the moment the work is done. Clients pay online by card, and late reminders go out on their own.' ],
             ];
             foreach ( $lp_rows as $lp_i => [ $lp_label, $lp_h3, $lp_p ] ) :
