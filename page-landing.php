@@ -209,7 +209,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .lp-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px;background-position:center top;-webkit-mask-image:linear-gradient(rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 62%,#000 74%);mask-image:linear-gradient(rgba(0,0,0,.3) 0,rgba(0,0,0,.3) 62%,#000 74%)}
 .lp-hero .lp-wrap{display:grid;gap:40px;align-items:center;padding-top:48px}
 .lp-hero__text{padding-bottom:48px}
-.lp-eyebrow{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;color:var(--on-navy-2)}
+.lp-eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--cond);-webkit-font-smoothing:antialiased;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--on-navy-2)}
 .lp-eyebrow::before{content:"";flex:none;width:10px;height:10px;background:var(--amber)}
 .lp-hero h1{margin:10px 0 0;font:700 clamp(42px,5.6vw,66px)/1 var(--cond);letter-spacing:0;text-wrap:balance}
 .lp-lede{margin:18px 0 0;font-size:19px;line-height:1.5;color:var(--on-navy-2);max-width:540px;text-wrap:pretty}
