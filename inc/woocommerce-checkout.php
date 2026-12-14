@@ -104,12 +104,53 @@ function framework_checkout_discount( WC_Product $product, string $period, int $
         }
 
         return [
-            'price'  => framework_plain_price( round( $price, 2 ) ) . framework_period_suffix( $interval, $period ),
-            'months' => $payments * $interval,
+            'price'    => framework_plain_price( round( $price, 2 ) ) . framework_period_suffix( $interval, $period ),
+            'months'   => $payments * $interval,
+            'interval' => $interval,
         ];
     }
 
     return null;
+}
+
+/**
+ * The rows under Due today saying what's charged after today, when a code
+ * changes it: a lower-price code's run ("3 months from January 14, 2027,
+ * $69/month") and the plan's own price after it; a free-months code's
+ * first full price. Each row is [label, price]. Empty without such a code:
+ * Subscriptions' own "From <date> $149/month" row says it then.
+ *
+ * @return array<int, array{0:string, 1:string}>
+ */
+function framework_checkout_schedule( array $plan ): array {
+    $first = $plan['first_charge'];
+    $d     = $plan['discount'];
+    if ( $d && $first ) {
+        // With a trial every lower payment is a renewal; without one today's is the first.
+        $left = $plan['trial'] ? $d['months'] : $d['months'] - $d['interval'];
+        $rows = [];
+        if ( $left > 0 ) {
+            $rows[] = [
+                $left === 1
+                    /* translators: %s: date */
+                    ? sprintf( __( '1 month from %s', 'framework' ), wp_date( 'F j, Y', $first ) )
+                    /* translators: 1: months, 2: date */
+                    : sprintf( __( '%1$d months from %2$s', 'framework' ), $left, wp_date( 'F j, Y', $first ) ),
+                $d['price'],
+            ];
+        }
+        /* translators: %s: date */
+        $rows[] = [ sprintf( __( 'From %s', 'framework' ), wp_date( 'F j, Y', strtotime( '+' . $left . ' months', $first ) ) ), $plan['recurring'] ];
+
+        return $rows;
+    }
+
+    if ( ! $plan['forever'] && $plan['paid_from'] && (int) ( framework_checkout_free_payments() ?? 0 ) > 0 ) {
+        /* translators: %s: date */
+        return [ [ sprintf( __( 'From %s', 'framework' ), wp_date( 'F j, Y', $plan['paid_from'] ) ), $plan['recurring'] ] ];
+    }
+
+    return [];
 }
 
 /**
@@ -136,18 +177,19 @@ function framework_checkout_free_payments(): ?int {
 }
 
 /**
- * The free-months code in the cart, or null, when it takes nothing off today
- * (the first month is the trial). WooCommerce doesn't show such a coupon as
+ * The free-months or lower-price code in the cart, or null, when it takes
+ * nothing off today (the first month is the trial). WooCommerce doesn't show such a coupon as
  * one to remove, so the checkout does. With money off today it shows its own.
  */
 function framework_checkout_free_code(): ?string {
-    if ( ! WC()->cart || framework_checkout_free_payments() === null || (float) WC()->cart->get_discount_total() > 0 ) {
+    if ( ! WC()->cart || (float) WC()->cart->get_discount_total() > 0 ) {
         return null;
     }
 
+    // A lower-price code during the trial takes nothing off today either.
     foreach ( WC()->cart->get_applied_coupons() as $code ) {
         $coupon = new WC_Coupon( $code );
-        if ( $coupon->get_discount_type() === 'recurring_percent' && (float) $coupon->get_amount() >= 100 ) {
+        if ( in_array( $coupon->get_discount_type(), [ 'recurring_percent', 'recurring_fee' ], true ) ) {
             return strtoupper( $code );
         }
     }
@@ -161,7 +203,7 @@ function framework_checkout_free_code(): ?string {
  * Worked out again whenever the cart changes (a code applied or removed),
  * through the Store API, so the page never has to reload.
  *
- * @return array{title:string, lead:string, button:string, terms:string, item:string, free_code?:bool}|null
+ * @return array{title:string, lead:string, button:string, terms:string, item:string, free_code?:bool, schedule?:array}|null
  */
 function framework_checkout_texts(): ?array {
     $plan = framework_checkout_plan();
@@ -174,7 +216,7 @@ function framework_checkout_texts(): ?array {
             'code'   => framework_checkout_free_code(),
             'title'  => __( 'Start Framework free', 'framework' ),
             /* translators: %s: plan */
-            'lead'   => sprintf( __( '%s · free for good', 'framework' ), $plan['name'] ),
+            'lead'   => sprintf( __( '%s — free for good', 'framework' ), $plan['name'] ),
             'button' => __( 'Start free', 'framework' ),
             'terms'  => 'By continuing you agree to the %1$s and %2$s.',
             'item'   => __( 'free for good', 'framework' ),
@@ -208,19 +250,21 @@ function framework_checkout_texts(): ?array {
             'free_code' => (int) ( framework_checkout_free_payments() ?? 0 ) > 0,
             'code'      => framework_checkout_free_code(),
             'title'  => $title,
+            // With a lower-price code the dates are under Due today (schedule).
             'lead'   => $from && $plan['discount']
                 ? sprintf(
-                    /* translators: 1: plan, 2: today's total, 3: lowered price, 4: months, 5: date, 6: recurring price */
-                    __( '%1$s · %2$s today, then %3$s for %4$d months from %5$s, then %6$s', 'framework' ),
-                    $plan['name'], $plan['today'], $plan['discount']['price'], $plan['discount']['months'], wp_date( 'M j, Y', $from ), $plan['recurring']
+                    /* translators: 1: plan, 2: today's total, 3: lowered price, 4: months */
+                    __( '%1$s — %2$s today, then %3$s for %4$d months', 'framework' ),
+                    $plan['name'], $plan['today'], $plan['discount']['price'], $plan['discount']['months']
                 )
                 : ( $from
                 ? sprintf(
                     /* translators: 1: plan, 2: today's total, 3: recurring price, 4: date */
-                    __( '%1$s · %2$s today, then %3$s from %4$s', 'framework' ),
+                    __( '%1$s — %2$s today, then %3$s from %4$s', 'framework' ),
                     $plan['name'], $plan['today'], $plan['recurring'], wp_date( 'M j, Y', $from )
                 )
-                : sprintf( __( '%1$s · %2$s today', 'framework' ), $plan['name'], $plan['today'] ) ),
+                : sprintf( __( '%1$s — %2$s today', 'framework' ), $plan['name'], $plan['today'] ) ),
+            'schedule' => framework_checkout_schedule( $plan ),
             'button' => $button,
             'terms'  => $from
                 ? sprintf( "Cancel any time before %s and you won't be charged. By continuing you agree to the %%1\$s and %%2\$s.", wp_date( 'M j', $from ) )
@@ -233,8 +277,9 @@ function framework_checkout_texts(): ?array {
         'title'  => __( 'Start your subscription', 'framework' ),
         'lead'   => $plan['discount']
             /* translators: 1: plan, 2: lowered price, 3: months, 4: recurring price */
-            ? sprintf( __( '%1$s · %2$s for %3$d months, then %4$s, starting today', 'framework' ), $plan['name'], $plan['discount']['price'], $plan['discount']['months'], $plan['recurring'] )
-            : sprintf( __( '%1$s · %2$s, starting today', 'framework' ), $plan['name'], $plan['recurring'] ),
+            ? sprintf( __( '%1$s — %2$s for %3$d months, then %4$s, starting today', 'framework' ), $plan['name'], $plan['discount']['price'], $plan['discount']['months'], $plan['recurring'] )
+            : sprintf( __( '%1$s — %2$s, starting today', 'framework' ), $plan['name'], $plan['recurring'] ),
+        'schedule' => framework_checkout_schedule( $plan ),
         'button' => __( 'Start subscription', 'framework' ),
         'terms'  => 'By continuing you agree to the %1$s and %2$s.',
         'item'   => '',
@@ -400,7 +445,7 @@ add_action( 'wp_enqueue_scripts', function (): void {
         )
     );
 
-    // The plan line in the summary: "Crew plan · first month free". Its own
+    // The plan line in the summary: "Crew plan — first month free". Its own
     // handle, so it declares the checkout API it uses.
     wp_register_script( 'framework-checkout', false, [ 'wc-blocks-checkout' ], null, true );
     wp_enqueue_script( 'framework-checkout' );
@@ -420,7 +465,7 @@ add_action( 'wp_enqueue_scripts', function (): void {
             } else if (s.trial_length > 0 && s.trial_period) {
                 trial = s.trial_length === 1 ? 'first ' + s.trial_period + ' free' : 'first ' + s.trial_length + ' ' + s.trial_period + 's free';
             }
-            return name + ' plan' + (trial ? ' · ' + trial : '');
+            return name + ' plan' + (trial ? ' — ' + trial : '');
         },
         // Subscriptions' own filter returns a fixed setting, so that's kept current too (below).
         placeOrderButtonLabel: function (label) {
@@ -448,6 +493,7 @@ add_action( 'wp_enqueue_scripts', function (): void {
         document.body.classList.toggle('c-free-code', !!t.free_code);
 
         codeLines(t.code);
+        scheduleRows(t.schedule);
 
         var title = document.querySelector('.c-content__title');
         if (title) { title.textContent = t.title; }
@@ -500,9 +546,40 @@ add_action( 'wp_enqueue_scripts', function (): void {
             if (name) { name.textContent = currentCode || ''; }
         });
     }
+    // What's charged after today, under Due today, when a code changes it
+    // (framework_checkout_schedule()). It stands in for Subscriptions' own
+    // "From <date>" row, and is put back whenever the block redraws without it.
+    var currentRows = [];
+    function scheduleRows(rows) {
+        currentRows = Array.isArray(rows) ? rows : [];
+        document.body.classList.toggle('c-has-schedule', currentRows.length > 0);
+        var old = document.querySelector('.c-checkout-schedule');
+        var due = document.querySelector('.wc-block-components-totals-footer-item');
+        var key = JSON.stringify(currentRows);
+        if (old && old.getAttribute('data-rows') === key && old.previousElementSibling === due) { return; }
+        if (old) { old.remove(); }
+        if (!currentRows.length || !due) { return; }
+        var list = document.createElement('div');
+        list.className = 'c-checkout-schedule';
+        list.setAttribute('data-rows', key);
+        currentRows.forEach(function (row) {
+            var line = document.createElement('p');
+            line.className = 'c-checkout-schedule__row';
+            var label = document.createElement('span');
+            label.textContent = row[0];
+            var price = document.createElement('span');
+            price.className = 'c-checkout-schedule__price';
+            price.textContent = row[1];
+            line.appendChild(label);
+            line.appendChild(price);
+            list.appendChild(line);
+        });
+        due.insertAdjacentElement('afterend', list);
+    }
     if (window.wp && wp.data && wp.data.subscribe) {
         wp.data.subscribe(follow);
         wp.data.subscribe(function () { if (currentCode !== null) { codeLines(currentCode); } });
+        wp.data.subscribe(function () { if (currentRows.length) { scheduleRows(currentRows); } });
     }
 
     // The code's first month is the trial, so WooCommerce shows no coupon to

@@ -920,8 +920,32 @@ $co-slate: $color-navy-400;
   }
 
   // A free-months code: the next payment is $0, so the row would read as the price.
-  .c-free-code & .wcs-recurring-totals-panel {
+  // A code with its own schedule rows (below) replaces it too.
+  .c-free-code & .wcs-recurring-totals-panel,
+  .c-has-schedule & .wcs-recurring-totals-panel {
     display: none;
+  }
+
+  // Under Due today: "3 months from January 14, 2027 ........ $69/month",
+  // then "From April 14, 2027 ........ $149/month".
+  .c-checkout-schedule {
+    display: grid;
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .c-checkout-schedule__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    font-size: 15px;
+    color: $color-navy-700;
+  }
+
+  .c-checkout-schedule__price {
+    flex: none;
   }
 
   // Subtotal repeats the plan line; discounts and fees still show.
@@ -1032,7 +1056,8 @@ $co-slate: $color-navy-400;
 
   // Room between the coupon link (or form) and the line above the total.
   // (The extra class outranks WooCommerce's own padding: 0 on the totals wrappers.)
-  .checkout-order-summary-block-fill .wp-block-woocommerce-checkout-order-summary-coupon-form-block.wc-block-components-totals-wrapper {
+  .checkout-order-summary-block-fill
+    .wp-block-woocommerce-checkout-order-summary-coupon-form-block.wc-block-components-totals-wrapper {
     padding-bottom: 16px;
   }
 

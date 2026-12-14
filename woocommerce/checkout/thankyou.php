@@ -71,7 +71,7 @@ $framework_icon = static function ( string $name ): string {
 			foreach ( ( $subscription ?: $order )->get_items() as $item ) {
 				$plan_names[] = $item->get_name();
 			}
-			$plan = implode( ', ', $plan_names ) . ( $on_trial ? ( $free_what === 'month' ? ' · first month free' : ' · free trial' ) : '' );
+			$plan = implode( ', ', $plan_names ) . ( $on_trial ? ( $free_what === 'month' ? ' — first month free' : ' — free trial' ) : '' );
 
 			$is_owner = is_user_logged_in() && $order->get_user_id() === get_current_user_id();
 			$email    = $order->get_billing_email();
