@@ -42,6 +42,31 @@ function framework_cookieyes_tag(): string {
 }
 
 /**
+ * "Cookie settings": reopens the consent choices (CookieYes opens them from
+ * any element with the cky-banner-element class). It stands in for
+ * CookieYes' floating button, which is hidden (it sat over the phone's
+ * sticky buttons). '' when CookieYes is off.
+ */
+function framework_cookie_settings_button( string $class = '' ): string {
+    if ( framework_cookieyes_tag() === '' ) {
+        return '';
+    }
+
+    return '<button type="button" class="cky-banner-element c-cookie-settings' . ( $class ? ' ' . esc_attr( $class ) : '' ) . '">'
+        . esc_html__( 'Cookie settings', 'framework' ) . '</button>';
+}
+
+// At the end of the footer's legal links.
+add_filter( 'wp_nav_menu_items', function ( string $items, $args ): string {
+    if ( ( $args->theme_location ?? '' ) !== 'legal' ) {
+        return $items;
+    }
+    $button = framework_cookie_settings_button();
+
+    return $button === '' ? $items : $items . '<li class="menu-item">' . $button . '</li>';
+}, 10, 2 );
+
+/**
  * The banner in the site's colors. CookieYes' free plan only offers its
  * own color themes, and its banner is plain page markup with inline
  * colors, so these override them. Accept and Reject stay equal.
@@ -60,7 +85,7 @@ function framework_cookieyes_style(): string {
 .cky-audit-table{background-color:#f4f6f9!important;border-color:rgba(22,42,72,.16)!important;border-radius:0!important}
 .cky-switch input:checked{background-color:#163a78!important}
 .cky-horizontal-separator,.cky-accordion,.cky-footer-shadow{border-color:rgba(22,42,72,.16)!important}
-.cky-btn-revisit-wrapper{background-color:#163a78!important}
+.cky-btn-revisit-wrapper{display:none!important}
 CSS
         . "</style>\n";
 }

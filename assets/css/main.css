@@ -427,6 +427,18 @@ html.is-nav-open {
   margin: 0;
 }
 
+.c-footer .c-cookie-settings {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: #ffffff;
+  cursor: pointer;
+}
+.c-footer .c-cookie-settings:hover, .c-footer .c-cookie-settings:focus-visible {
+  text-decoration: underline;
+}
+
 .c-content {
   padding: min(14vw, 6rem) 0;
 }

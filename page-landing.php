@@ -319,6 +319,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 
 .lp-footer .lp-wrap{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:24px;padding-bottom:24px;font-size:14px;color:var(--slate)}
 .lp-footer a{color:var(--slate);display:inline-flex;align-items:center;min-height:24px}
+.lp-footer .c-cookie-settings{padding:0;border:0;background:none;font:inherit;color:var(--slate);display:inline-flex;align-items:center;min-height:24px;cursor:pointer}
 
 .lp-sticky{display:none}
 
@@ -563,6 +564,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
         <span>© <?php echo esc_html( wp_date( 'Y' ) ); ?> Framework</span>
         <a href="<?php echo esc_url( home_url( '/privacy/' ) ); ?>">Privacy</a>
         <a href="<?php echo esc_url( home_url( '/terms/' ) ); ?>">Terms</a>
+        <?php echo framework_cookie_settings_button(); // phpcs:ignore WordPress.Security.EscapeOutput -- built escaped ?>
     </div>
 </footer>
 

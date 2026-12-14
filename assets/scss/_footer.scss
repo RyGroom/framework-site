@@ -57,3 +57,18 @@
 .c-footer__legal li {
   margin: 0;
 }
+
+// "Cookie settings" (inc/google-tag.php): a button that reads as the links beside it.
+.c-footer .c-cookie-settings {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: $color-dark-text;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
