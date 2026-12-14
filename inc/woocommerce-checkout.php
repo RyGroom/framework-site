@@ -61,6 +61,51 @@ function framework_checkout_plan(): ?array {
             'paid_from'    => $forever ? null : $paid_from,
             'free_months'  => $free_months,
             'forever'      => $forever,
+            // A lower price for some payments (a partial recurring code).
+            'discount'     => framework_checkout_discount( $product, $period, $interval ),
+        ];
+    }
+
+    return null;
+}
+
+/**
+ * A code in the cart that lowers the plan's price for a number of payments
+ * without making them free (tools/coupon-crew-3mo-99-2026-12.php): the
+ * lowered price, as "$99.99/month", and how many months it lasts. Null with
+ * no such code, or one that's for every payment. Like a free-months code,
+ * with a trial its payments are the renewals after it; without one, today's
+ * payment is the first.
+ *
+ * @return array{price:string, months:int}|null
+ */
+function framework_checkout_discount( WC_Product $product, string $period, int $interval ): ?array {
+    if ( ! WC()->cart || $period !== 'month' ) {
+        return null;
+    }
+
+    $base = (float) WC_Subscriptions_Product::get_price( $product );
+    foreach ( WC()->cart->get_applied_coupons() as $code ) {
+        $coupon   = new WC_Coupon( $code );
+        $type     = $coupon->get_discount_type();
+        $amount   = (float) $coupon->get_amount();
+        $payments = (int) $coupon->get_meta( '_wcs_number_payments' );
+        $ids      = $coupon->get_product_ids();
+        if ( $payments < 1 || ( $ids && ! in_array( $product->get_id(), $ids, true ) ) ) {
+            continue;
+        }
+        $price = match ( true ) {
+            $type === 'recurring_fee'                      => max( 0, $base - $amount ),
+            $type === 'recurring_percent' && $amount < 100 => $base * ( 1 - $amount / 100 ),
+            default                                        => null,
+        };
+        if ( $price === null ) {
+            continue;
+        }
+
+        return [
+            'price'  => framework_plain_price( round( $price, 2 ) ) . framework_period_suffix( $interval, $period ),
+            'months' => $payments * $interval,
         ];
     }
 
@@ -163,13 +208,19 @@ function framework_checkout_texts(): ?array {
             'free_code' => (int) ( framework_checkout_free_payments() ?? 0 ) > 0,
             'code'      => framework_checkout_free_code(),
             'title'  => $title,
-            'lead'   => $from
+            'lead'   => $from && $plan['discount']
+                ? sprintf(
+                    /* translators: 1: plan, 2: today's total, 3: lowered price, 4: months, 5: date, 6: recurring price */
+                    __( '%1$s · %2$s today, then %3$s for %4$d months from %5$s, then %6$s', 'framework' ),
+                    $plan['name'], $plan['today'], $plan['discount']['price'], $plan['discount']['months'], wp_date( 'M j, Y', $from ), $plan['recurring']
+                )
+                : ( $from
                 ? sprintf(
                     /* translators: 1: plan, 2: today's total, 3: recurring price, 4: date */
                     __( '%1$s · %2$s today, then %3$s from %4$s', 'framework' ),
                     $plan['name'], $plan['today'], $plan['recurring'], wp_date( 'M j, Y', $from )
                 )
-                : sprintf( __( '%1$s · %2$s today', 'framework' ), $plan['name'], $plan['today'] ),
+                : sprintf( __( '%1$s · %2$s today', 'framework' ), $plan['name'], $plan['today'] ) ),
             'button' => $button,
             'terms'  => $from
                 ? sprintf( "Cancel any time before %s and you won't be charged. By continuing you agree to the %%1\$s and %%2\$s.", wp_date( 'M j', $from ) )
@@ -180,7 +231,10 @@ function framework_checkout_texts(): ?array {
 
     return [
         'title'  => __( 'Start your subscription', 'framework' ),
-        'lead'   => sprintf( __( '%1$s · %2$s, starting today', 'framework' ), $plan['name'], $plan['recurring'] ),
+        'lead'   => $plan['discount']
+            /* translators: 1: plan, 2: lowered price, 3: months, 4: recurring price */
+            ? sprintf( __( '%1$s · %2$s for %3$d months, then %4$s, starting today', 'framework' ), $plan['name'], $plan['discount']['price'], $plan['discount']['months'], $plan['recurring'] )
+            : sprintf( __( '%1$s · %2$s, starting today', 'framework' ), $plan['name'], $plan['recurring'] ),
         'button' => __( 'Start subscription', 'framework' ),
         'terms'  => 'By continuing you agree to the %1$s and %2$s.',
         'item'   => '',
