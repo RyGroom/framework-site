@@ -71,7 +71,7 @@ function framework_checkout_plan(): ?array {
 
 /**
  * A code in the cart that lowers the plan's price for a number of payments
- * without making them free (tools/coupon-crew-3mo-99-2026-12.php): the
+ * without making them free (tools/coupon-crew-3mo-2026-12.php): the
  * lowered price, as "$99.99/month", and how many months it lasts. Null with
  * no such code, or one that's for every payment. Like a free-months code,
  * with a trial its payments are the renewals after it; without one, today's
